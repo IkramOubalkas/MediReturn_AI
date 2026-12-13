@@ -1,0 +1,31 @@
+﻿code,description,décision,<30,>30,NO
+1,Discharged to home,Conserver,5602.0,21517.0,33115.0
+2,Discharged/transferred to another short term hospital,Conserver,342.0,668.0,1118.0
+3,Discharged/transferred to SNF,Conserver,2046.0,4916.0,6992.0
+4,Discharged/transferred to ICF,Conserver,104.0,278.0,433.0
+5,Discharged/transferred to another type of inpatient care institution,Conserver,247.0,350.0,587.0
+6,Discharged/transferred to home with home health service,Conserver,1638.0,5362.0,5902.0
+7,Left AMA,Conserver,90.0,221.0,312.0
+8,Discharged/transferred to home under care of Home IV provider,Conserver,15.0,38.0,55.0
+9,Admitted as an inpatient to this hospital,Conserver,9.0,2.0,10.0
+10,Neonate discharged to another hospital for neonatal aftercare,Conserver,0.0,4.0,2.0
+11,Expired,Exclure décès,0.0,0.0,1642.0
+12,Still patient or expected to return for outpatient services,Conserver,2.0,0.0,1.0
+13,Hospice / home,Analyse de sensibilité hospice,19.0,36.0,344.0
+14,Hospice / medical facility,Analyse de sensibilité hospice,24.0,7.0,341.0
+15,Discharged/transferred within this institution to Medicare approved swing bed,Conserver,28.0,18.0,17.0
+16,Discharged/transferred/referred another institution for outpatient services,Conserver,0.0,6.0,5.0
+17,Discharged/transferred/referred to this institution for outpatient services,Conserver,0.0,5.0,9.0
+18,NULL,Conserver,459.0,1027.0,2205.0
+19,"Expired at home. Medicaid only, hospice.",Exclure décès,0.0,0.0,8.0
+20,"Expired in a medical facility. Medicaid only, hospice.",Exclure décès,0.0,0.0,2.0
+21,"Expired, place unknown. Medicaid only, hospice.",Exclure décès,0.0,0.0,0.0
+22,Discharged/transferred to another rehab fac including rehab units of a hospital .,Conserver,552.0,519.0,922.0
+23,Discharged/transferred to a long term care hospital.,Conserver,30.0,144.0,238.0
+24,Discharged/transferred to a nursing facility certified under Medicaid but not certified under Medicare.,Conserver,7.0,16.0,25.0
+25,Not Mapped,Conserver,92.0,376.0,521.0
+26,Unknown/Invalid,Conserver,0.0,0.0,0.0
+30,Discharged/transferred to another Type of Health Care Institution not Defined Elsewhere,Conserver,0.0,0.0,0.0
+27,Discharged/transferred to a federal health care facility.,Conserver,0.0,1.0,4.0
+28,Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital,Conserver,51.0,34.0,54.0
+29,Discharged/transferred to a Critical Access Hospital (CAH).,Conserver,0.0,0.0,0.0

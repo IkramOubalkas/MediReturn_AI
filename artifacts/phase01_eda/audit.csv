@@ -1,0 +1,51 @@
+﻿variable,disponibilité,motif,durée_autorisée,réadmission_autorisée
+encounter_id,Identifiant,Risque de mémorisation,False,False
+patient_nbr,Identifiant,Risque de mémorisation,False,False
+race,Admission,Donnée démographique ou administrative d'entrée,True,True
+gender,Admission,Donnée démographique ou administrative d'entrée,True,True
+age,Admission,Donnée démographique ou administrative d'entrée,True,True
+weight,Incertaine,Horodatage ou finalisation du codage à vérifier,False,False
+admission_type_id,Admission,Donnée démographique ou administrative d'entrée,True,True
+discharge_disposition_id,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+admission_source_id,Admission,Donnée démographique ou administrative d'entrée,True,True
+time_in_hospital,Cible,Durée connue à la sortie uniquement,False,True
+payer_code,Incertaine,Horodatage ou finalisation du codage à vérifier,False,False
+medical_specialty,Incertaine,Horodatage ou finalisation du codage à vérifier,False,False
+num_lab_procedures,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+num_procedures,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+num_medications,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+number_outpatient,Admission,Historique antérieur à l'admission,True,True
+number_emergency,Admission,Historique antérieur à l'admission,True,True
+number_inpatient,Admission,Historique antérieur à l'admission,True,True
+diag_1,Incertaine,Horodatage ou finalisation du codage à vérifier,False,False
+diag_2,Incertaine,Horodatage ou finalisation du codage à vérifier,False,False
+diag_3,Incertaine,Horodatage ou finalisation du codage à vérifier,False,False
+number_diagnoses,Incertaine,Horodatage ou finalisation du codage à vérifier,False,False
+max_glu_serum,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+A1Cresult,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+metformin,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+repaglinide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+nateglinide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+chlorpropamide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+glimepiride,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+acetohexamide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+glipizide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+glyburide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+tolbutamide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+pioglitazone,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+rosiglitazone,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+acarbose,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+miglitol,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+troglitazone,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+tolazamide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+examide,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+citoglipton,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+insulin,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+glyburide-metformin,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+glipizide-metformin,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+glimepiride-pioglitazone,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+metformin-rosiglitazone,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+metformin-pioglitazone,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+change,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+diabetesMed,Sortie,"Bilan du séjour ou décision de sortie, fuite à l'entrée",False,True
+readmitted,Cible,Événement futur,False,False

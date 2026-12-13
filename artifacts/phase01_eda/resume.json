@@ -1,0 +1,31 @@
+{
+  "sejours": 101766,
+  "colonnes": 50,
+  "patients": 71518,
+  "patients_recurrents": 16773,
+  "maximum": 40,
+  "doublons": 0,
+  "rencontres_repetees": 0,
+  "classes": {
+    "NO": 54864,
+    ">30": 35545,
+    "<30": 11357
+  },
+  "positifs_pct": 11.159915885462727,
+  "jours_moyens": 4.395986871843248,
+  "jours_medians": 4.0,
+  "deces": 1652,
+  "deces_positifs": 0,
+  "hospice": 771,
+  "eligibles": 100114,
+  "taux_eligible_pct": 11.344067762750464,
+  "absents": {
+    "race": 2273,
+    "weight": 98569,
+    "payer_code": 40256,
+    "medical_specialty": 49949,
+    "diag_1": 21,
+    "diag_2": 358,
+    "diag_3": 1423
+  }
+}

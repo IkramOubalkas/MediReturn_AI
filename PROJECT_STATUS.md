@@ -1,0 +1,24 @@
+﻿# Suivi de MediReturn AI
+
+## Phase 1 terminée
+
+- Structure créée dans le dépôt existant. Environnement .venv conservé. Exigences et exclusions Git enregistrées.
+- Source UCI 296 téléchargée, CRC vérifié, trois empreintes conservées dans configs/uci296.json. Originaux hors Git.
+- Analyse et notebook exécutés avec les données réelles. 101 766 lignes, 50 colonnes, 71 518 patients, 16 773 patients récurrents, maximum de 40 séjours. Aucun doublon exact ou identifiant de séjour répété.
+- 11 357 positifs sur 101 766 séjours (11,16 %). Après exclusion proposée de 1 652 décès, 100 114 séjours et 11,34 % de positifs. Durée moyenne de 4,40 jours, médiane de 4 jours.
+- Audit des 50 variables, éligibilité et séparation déterministe documentés dans README.md et artifacts/phase01_eda. Entraînement, validation et test contiennent respectivement 49 944, 10 685 et 10 889 patients distincts.
+- Preuves locales sous Python 3.11.9, pip check sans conflit, python -m pytest -q avec 7 tests réussis. Schéma, intégrité, cibles, identifiants, règles de fuite, séparation et relance hors ligne vérifiés. Cellules du notebook exécutées séquentiellement par Python sans serveur Jupyter. Six PNG, onze CSV et un JSON générés.
+
+## Suite proposée, en attente d’autorisation
+
+| Phase | Travail restant |
+| --- | --- |
+| 2 | Préparation par lot, contrôle qualité, versionnement DVC et YAML |
+| 3 | Modèles de référence et AutoML pour les deux objectifs, suivi MLflow |
+| 4 | Calibration, incertitude, interprétation, équité, comparaisons et outils visuels |
+| 5 | Registre, API, stockage, authentification, rôles et sécurité |
+| 6 | Sept pages en français, connexion, parcours simulés et assistant RAG local |
+| 7 | Orchestration, dérive, réentraînement, validation champion/challenger et retour arrière |
+| 8 | Conteneurs, Kubernetes local, tests intégrés et démonstration académique |
+
+Conserver la liste exhaustive des technologies TP01 à TP10 et TP04bis dans AGENTS.md. Vérifier la correspondance avec les énoncés des TP lors des phases concernées. Aucun entraînement ni développement du site engagé.
