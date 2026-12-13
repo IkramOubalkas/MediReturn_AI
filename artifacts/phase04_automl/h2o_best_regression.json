@@ -1,0 +1,15 @@
+{
+  "task": "regression",
+  "algorithm": "gbm",
+  "model_id": "GBM_Laplace_duration",
+  "automl_leader": false,
+  "baseline_improved": true,
+  "run_id": "3b14ef24b1f141bf922550dc05aea8cb",
+  "mae": 2.2107298811408502,
+  "rmse": 3.044339341650147,
+  "r2": -0.038154365821616354,
+  "medae": 1.99407925750711,
+  "predict_seconds": 0.28111100010573864,
+  "model_path": "models\\phase04\\h2o\\GBM_Laplace_duration",
+  "reload_verified": true
+}

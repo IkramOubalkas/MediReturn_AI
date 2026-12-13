@@ -60,3 +60,24 @@ Prochaine phase : MLflow, Git et DVC.
 
 Avancement global estime : 30 %.
 Prochaine phase : FLAML et H2O AutoML.
+
+
+## Phase 4 - AutoML terminee
+
+- FLAML : 4 experimentations.
+- H2O : 13 modeles evalues.
+- Optimisation MAE : 2 modeles supplementaires.
+- Comparaison globale : 32 configurations.
+- Classification : HistGradientBoosting V1.
+- Average Precision : 0.2287668.
+- Seuil exploratoire : 0.1369904.
+- Regression : LightGBM MAE V3.
+- MAE : 2.2043894 jours.
+- Amelioration MAE : 2.55 %.
+- Model Registry et rechargement verifies.
+- Modeles sauvegardes avec DVC.
+- Prototype non valide cliniquement.
+- Ensemble de test reserve.
+
+Avancement global estime : 38 %.
+Prochaine phase : Orange et KNIME.

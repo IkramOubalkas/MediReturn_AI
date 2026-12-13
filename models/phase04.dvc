@@ -1,0 +1,6 @@
+outs:
+- md5: 0f2591429477559f6ebbbd7eb1144129.dir
+  size: 791751
+  nfiles: 8
+  hash: md5
+  path: phase04

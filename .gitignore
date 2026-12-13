@@ -37,3 +37,5 @@ artifacts/phase02_baselines/private/
 
 
 !artifacts/phase03_mlops/
+!models/phase04.dvc
+!artifacts/phase04_automl/

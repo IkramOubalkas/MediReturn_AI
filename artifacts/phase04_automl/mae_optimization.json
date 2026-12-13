@@ -1,0 +1,26 @@
+[
+  {
+    "task": "regression",
+    "algorithm": "HistGradientBoosting_MAE",
+    "model_path": "models/phase04/HistGradientBoosting_MAE.joblib",
+    "baseline_improved": true,
+    "run_id": "d81a0b89235042ee9e0c2c9b646a2636",
+    "reload_verified": true,
+    "mae": 2.217252899284074,
+    "rmse": 3.075402889631956,
+    "r2": -0.059448500780532765,
+    "medae": 2.0
+  },
+  {
+    "task": "regression",
+    "algorithm": "LightGBM_MAE",
+    "model_path": "models/phase04/LightGBM_MAE.joblib",
+    "baseline_improved": true,
+    "run_id": "7907fa1655ff42a59a5a4f96457c5d04",
+    "reload_verified": true,
+    "mae": 2.204389408291175,
+    "rmse": 3.041655152601902,
+    "r2": -0.0363244948413759,
+    "medae": 1.9865481243423169
+  }
+]
