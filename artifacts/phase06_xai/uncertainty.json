@@ -1,0 +1,8 @@
+{
+  "nominal_level": 0.9,
+  "oof_absolute_residual_q90_days": 5.0,
+  "validation_coverage": 0.9088694278000922,
+  "mean_width_days": 7.628626418070396,
+  "method": "patient-grouped training OOF residual heuristic; not a guaranteed conformal interval",
+  "clinical_validation": false
+}

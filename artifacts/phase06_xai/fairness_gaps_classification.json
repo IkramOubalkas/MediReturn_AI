@@ -1,0 +1,22 @@
+{
+  "minimum_group_size": 50,
+  "minimum_class_count": 10,
+  "gaps": {
+    "race": {
+      "selection_rate": 0.12411745228100532,
+      "tpr": 0.3261648745519713,
+      "fpr": 0.11917050630491671
+    },
+    "gender": {
+      "selection_rate": 0.004348059422803724,
+      "tpr": 0.0025814584418075714,
+      "fpr": 0.005353684790605162
+    },
+    "age": {
+      "selection_rate": 0.16457307553740844,
+      "tpr": 0.43636363636363634,
+      "fpr": 0.1570793269230769
+    }
+  },
+  "note": "Descriptive historical group gaps; not evidence of fairness or causal discrimination."
+}

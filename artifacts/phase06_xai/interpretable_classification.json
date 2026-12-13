@@ -1,0 +1,59 @@
+{
+  "EBM": {
+    "average_precision": 0.22014990429605294,
+    "roc_auc": 0.6709862481086903,
+    "brier": 0.09719952427018451
+  },
+  "LogisticRegression": {
+    "average_precision": 0.21732505476704822,
+    "recall": 0.005257009345794392,
+    "f1": 0.0103866128101558,
+    "brier": 0.09722688626757865,
+    "accuracy": 0.8850382088751844,
+    "balanced_accuracy": 0.5021741657360503,
+    "precision": 0.42857142857142855,
+    "f1_macro": 0.4746805497598799,
+    "roc_auc": 0.6720451780626479,
+    "tn": 13194,
+    "fp": 12,
+    "fn": 1703,
+    "tp": 9,
+    "fit_s": 8.461204499937594,
+    "predict_us_row": 7.7810832429769645
+  },
+  "DecisionTreeClassifier": {
+    "average_precision": 0.20489086282426366,
+    "recall": 0.015186915887850467,
+    "f1": 0.02927927927927928,
+    "brier": 0.09811281650730652,
+    "accuracy": 0.8844349108459579,
+    "balanced_accuracy": 0.5061547179772434,
+    "precision": 0.40625,
+    "f1_macro": 0.48391975368097967,
+    "roc_auc": 0.6453044875877716,
+    "tn": 13168,
+    "fp": 38,
+    "fn": 1686,
+    "tp": 26,
+    "fit_s": 3.3845689999870956,
+    "predict_us_row": 6.442237573593779
+  },
+  "surrogate_depth_3": {
+    "fidelity": 0.8975734012602226,
+    "positive_fidelity": 0.6148351648351649
+  },
+  "surrogate_depth_5": {
+    "fidelity": 0.9277383027215444,
+    "positive_fidelity": 0.789010989010989
+  },
+  "unconstrained": {
+    "average_precision": 0.22546095540587258,
+    "roc_auc": 0.6702032299818406,
+    "brier": 0.09685700748826483
+  },
+  "hypothetical_monotonic": {
+    "average_precision": 0.22265892743508825,
+    "roc_auc": 0.6709860711854284,
+    "brier": 0.09697702038383903
+  }
+}

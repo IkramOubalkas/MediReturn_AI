@@ -1,0 +1,22 @@
+{
+  "type": "hypothetical model sensitivity, not medical advice; historical fields cannot be changed",
+  "trials": [
+    {
+      "feature": "number_inpatient",
+      "original": 8.0,
+      "hypothetical": 0,
+      "before": 0.4016412392970976,
+      "after": 0.06585591848206036,
+      "delta": -0.33578532081503726
+    },
+    {
+      "feature": "number_outpatient",
+      "original": 2.0,
+      "hypothetical": 0,
+      "before": 0.4016412392970976,
+      "after": 0.4016412392970976,
+      "delta": 0.0
+    }
+  ],
+  "message_fr": "Les antecedents de recours aux soins peuvent influencer le score estime. Ce scenario ne permet pas de modifier le passe ni de recommander un traitement."
+}

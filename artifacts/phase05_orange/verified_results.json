@@ -1,0 +1,22 @@
+{
+  "source": "User-provided screenshots, rounded values transcribed from Orange GUI",
+  "evaluation": "validation",
+  "final_test_used": false,
+  "clinical_validation": false,
+  "classification_rows": 14918,
+  "regression_rows": 15187,
+  "classification": [
+    {"algorithm":"Random Forest", "auc":0.659,"accuracy":0.885,"weighted_f1":0.831},
+    {"algorithm":"Tree", "auc":0.643,"accuracy":0.884,"weighted_f1":0.838},
+    {"algorithm":"Logistic Regression", "auc":0.669,"accuracy":0.886,"weighted_f1":0.836}
+  ],
+  "logistic_regression_confusion": {"tn":13176,"fp":30,"fn":1678,"tp":34},
+  "regression": [
+    {"algorithm":"Random Forest", "mae":2.305,"rmse":2.936,"r2":0.035},
+    {"algorithm":"Tree", "mae":2.305,"rmse":2.944,"r2":0.029},
+    {"algorithm":"Linear Regression", "mae":2.308,"rmse":2.944,"r2":0.029}
+  ],
+  "orange_explain": {"target_class":1,"shap_summary_observed":true,"top_visible_features":["number_inpatient","discharge_disposition_id=v_1","discharge_disposition_id=v_22","number_emergency","time_in_hospital"]},
+  "knime": "excluded_by_user",
+  "limitations": "Orange GUI evidence confirms global SHAP; separate Orange ICE, Feature Importance and Explain Prediction widgets have not yet been verified."
+}

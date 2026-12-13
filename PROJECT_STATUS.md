@@ -81,3 +81,37 @@ Prochaine phase : FLAML et H2O AutoML.
 
 Avancement global estime : 38 %.
 Prochaine phase : Orange et KNIME.
+
+## Phase 5 - Orange verifie (KNIME exclu)
+
+- Classification, regression et SHAP global verifies par captures.
+- KNIME retire du perimetre a la demande de l utilisateur.
+- Avancement estime revise : 43.3 %.
+- Les autres widgets Orange Explain du TP08 restent a verifier si requis.
+
+## Phase 6 - XAI Python et H2O verifies
+
+- SHAP global et local.
+- LIME et stabilite des explications.
+- EBM, MDI et permutation importance.
+- PDP, ICE et scenarios contrefactuels.
+- Fairlearn et analyse des disparites.
+- Modeles monotones et modeles de substitution.
+- Demonstration de fuite de donnees rejetee.
+- Calibration avec separation par patient.
+- Seuil experimental calibre : 0.1427599.
+- Recall validation : 0.4240654.
+- MAE : 2.2043894 jours.
+- Couverture empirique intervalle : 90.89 %.
+- Calibration sans amelioration du score Brier.
+- H2O XAI verifie.
+- Orange : captures archivees.
+- KNIME exclu.
+- Ensemble de test reserve.
+- Prototype non valide cliniquement.
+- Tests existants : 29/29.
+- Garde-fou Prefect prevu en phase 7.
+- Widgets Orange Explain supplementaires a verifier.
+
+Avancement estime : 52 %.
+Prochaine phase : Prefect, Node-RED et monitoring.

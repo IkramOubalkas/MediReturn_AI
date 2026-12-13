@@ -1,0 +1,22 @@
+{
+  "classification": {
+    "algorithm": "HistGradientBoostingClassifier",
+    "validation": {
+      "average_precision": 0.22876680595614798,
+      "roc_auc": 0.6731973465756856,
+      "brier": 0.09668582975521921
+    },
+    "top_permutation_feature": "number_inpatient",
+    "clinical_validation": false
+  },
+  "regression": {
+    "algorithm": "LightGBM_MAE",
+    "validation": {
+      "mae": 2.204389408291175,
+      "rmse": 3.041655152601902,
+      "r2": -0.0363244948413759
+    },
+    "top_permutation_feature": "number_inpatient",
+    "clinical_validation": false
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "model_output": "days",
+  "base_value": 3.62518678959641,
+  "output": 3.9592746875,
+  "prediction": 3.9592746875,
+  "additivity_verified": true,
+  "top_contributions": [
+    {
+      "feature": "numeric__number_inpatient",
+      "contribution": 0.2614621723517655
+    },
+    {
+      "feature": "category__age_[60-70)",
+      "contribution": 0.06579391492248897
+    },
+    {
+      "feature": "category__age_[50-60)",
+      "contribution": 0.052110257755813336
+    },
+    {
+      "feature": "category__admission_source_id_4",
+      "contribution": -0.0493921539914684
+    },
+    {
+      "feature": "category__admission_type_id_3",
+      "contribution": -0.03923410102093995
+    },
+    {
+      "feature": "category__age_[90-100)",
+      "contribution": 0.03495956192930968
+    },
+    {
+      "feature": "category__age_[80-90)",
+      "contribution": -0.03219996648044315
+    },
+    {
+      "feature": "category__age_[40-50)",
+      "contribution": 0.0234708184798546
+    },
+    {
+      "feature": "category__age_[20-30)",
+      "contribution": 0.015747098257666372
+    },
+    {
+      "feature": "category__admission_source_id_1",
+      "contribution": -0.01364825867206023
+    }
+  ]
+}

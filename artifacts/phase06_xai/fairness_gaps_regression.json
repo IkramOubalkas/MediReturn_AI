@@ -1,0 +1,16 @@
+{
+  "minimum_group_size": 50,
+  "minimum_class_count": 10,
+  "gaps": {
+    "race": {
+      "mae": 0.5596194358272322
+    },
+    "gender": {
+      "mae": 0.058305672902174255
+    },
+    "age": {
+      "mae": 0.6757060185175487
+    }
+  },
+  "note": "Descriptive historical group gaps; not evidence of fairness or causal discrimination."
+}

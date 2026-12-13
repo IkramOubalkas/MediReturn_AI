@@ -1,0 +1,115 @@
+{
+  "intercept": 4.395506880089862,
+  "prediction": 4.217284349261305,
+  "additivity_verified": true,
+  "terms": [
+    {
+      "feature": "numeric__number_outpatient",
+      "contribution": 0.02006282747888265
+    },
+    {
+      "feature": "numeric__number_emergency",
+      "contribution": 0.009479417891326511
+    },
+    {
+      "feature": "numeric__number_inpatient",
+      "contribution": -0.14877458979480243
+    },
+    {
+      "feature": "category__age_[0-10)",
+      "contribution": 0.0025476624223120304
+    },
+    {
+      "feature": "category__age_[10-20)",
+      "contribution": 0.008352238838352288
+    },
+    {
+      "feature": "category__age_[20-30)",
+      "contribution": 0.012890265789784592
+    },
+    {
+      "feature": "category__age_[30-40)",
+      "contribution": 0.02125934668832904
+    },
+    {
+      "feature": "category__age_[40-50)",
+      "contribution": 0.03173309455081056
+    },
+    {
+      "feature": "category__age_[50-60)",
+      "contribution": 0.03755710348681809
+    },
+    {
+      "feature": "category__age_[60-70)",
+      "contribution": -0.0018420536326039724
+    },
+    {
+      "feature": "category__age_[70-80)",
+      "contribution": -0.049269944402968044
+    },
+    {
+      "feature": "category__age_[80-90)",
+      "contribution": -0.0709145139173292
+    },
+    {
+      "feature": "category__age_[90-100)",
+      "contribution": -0.008978311592098857
+    },
+    {
+      "feature": "category__admission_type_id_1",
+      "contribution": -0.014578242109248536
+    },
+    {
+      "feature": "category__admission_type_id_2",
+      "contribution": -0.01943560791416207
+    },
+    {
+      "feature": "category__admission_type_id_3",
+      "contribution": 0.010940220621252487
+    },
+    {
+      "feature": "category__admission_type_id_Unknown",
+      "contribution": -0.0009696689700226437
+    },
+    {
+      "feature": "category__admission_type_id_infrequent_sklearn",
+      "contribution": 0.00026151808496067757
+    },
+    {
+      "feature": "category__admission_source_id_1",
+      "contribution": 0.03652228884555508
+    },
+    {
+      "feature": "category__admission_source_id_2",
+      "contribution": -0.0038447451049629018
+    },
+    {
+      "feature": "category__admission_source_id_3",
+      "contribution": -0.0006111759176821981
+    },
+    {
+      "feature": "category__admission_source_id_4",
+      "contribution": -0.038837643427732674
+    },
+    {
+      "feature": "category__admission_source_id_5",
+      "contribution": -0.010135018759031965
+    },
+    {
+      "feature": "category__admission_source_id_6",
+      "contribution": -0.0004676122487117395
+    },
+    {
+      "feature": "category__admission_source_id_7",
+      "contribution": -0.018472599434876218
+    },
+    {
+      "feature": "category__admission_source_id_Unknown",
+      "contribution": 0.018110209786319498
+    },
+    {
+      "feature": "category__admission_source_id_infrequent_sklearn",
+      "contribution": -0.0008069980870267237
+    }
+  ]
+}

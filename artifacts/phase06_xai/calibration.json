@@ -1,0 +1,20 @@
+{
+  "raw": {
+    "average_precision": 0.22876680595614798,
+    "roc_auc": 0.6731973465756856,
+    "brier": 0.09667559269684986
+  },
+  "calibrated": {
+    "average_precision": 0.22876680595614798,
+    "roc_auc": 0.6731973465756856,
+    "brier": 0.09668582975521921
+  },
+  "threshold": 0.14275989876041367,
+  "threshold_source": "group-separated training OOF tuning subset",
+  "calibration_source": "group-separated training OOF calibration subset",
+  "recall": 0.42406542056074764,
+  "precision": 0.2137809187279152,
+  "f1": 0.28425998433829286,
+  "alert_rate": 0.22764445636144257,
+  "clinical_validation": false
+}

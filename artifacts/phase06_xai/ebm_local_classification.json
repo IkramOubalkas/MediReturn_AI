@@ -1,0 +1,483 @@
+{
+  "intercept": -2.1634212033294635,
+  "prediction": 0.06468421691853207,
+  "additivity_verified": true,
+  "terms": [
+    {
+      "feature": "numeric__number_outpatient",
+      "contribution": -0.004131778954831342
+    },
+    {
+      "feature": "numeric__number_emergency",
+      "contribution": -0.01462221988481122
+    },
+    {
+      "feature": "numeric__number_inpatient",
+      "contribution": -0.19924066477726754
+    },
+    {
+      "feature": "numeric__time_in_hospital",
+      "contribution": 0.043629757406052634
+    },
+    {
+      "feature": "numeric__num_lab_procedures",
+      "contribution": -0.06805235813692931
+    },
+    {
+      "feature": "numeric__num_procedures",
+      "contribution": -0.00014214726118477261
+    },
+    {
+      "feature": "numeric__num_medications",
+      "contribution": 0.027722138885317323
+    },
+    {
+      "feature": "category__age_[0-10)",
+      "contribution": 0.0012641154987229595
+    },
+    {
+      "feature": "category__age_[10-20)",
+      "contribution": 0.0028844459279137717
+    },
+    {
+      "feature": "category__age_[20-30)",
+      "contribution": -0.0018384380632806797
+    },
+    {
+      "feature": "category__age_[30-40)",
+      "contribution": -0.0003361123305597197
+    },
+    {
+      "feature": "category__age_[40-50)",
+      "contribution": 0.0034433104970357817
+    },
+    {
+      "feature": "category__age_[50-60)",
+      "contribution": 0.015913477202665317
+    },
+    {
+      "feature": "category__age_[60-70)",
+      "contribution": 0.008634687274646802
+    },
+    {
+      "feature": "category__age_[70-80)",
+      "contribution": -0.01078863005187939
+    },
+    {
+      "feature": "category__age_[80-90)",
+      "contribution": -0.008425572259514198
+    },
+    {
+      "feature": "category__age_[90-100)",
+      "contribution": 0.0007569753655221554
+    },
+    {
+      "feature": "category__admission_type_id_1",
+      "contribution": 0.01465114851704624
+    },
+    {
+      "feature": "category__admission_type_id_2",
+      "contribution": -0.0028973781904077065
+    },
+    {
+      "feature": "category__admission_type_id_3",
+      "contribution": 0.004759483167628355
+    },
+    {
+      "feature": "category__admission_type_id_Unknown",
+      "contribution": 0.006966932459970017
+    },
+    {
+      "feature": "category__admission_type_id_infrequent_sklearn",
+      "contribution": 0.0001131144012762828
+    },
+    {
+      "feature": "category__admission_source_id_1",
+      "contribution": -0.009204737080586558
+    },
+    {
+      "feature": "category__admission_source_id_2",
+      "contribution": 0.0001750195184894912
+    },
+    {
+      "feature": "category__admission_source_id_3",
+      "contribution": -0.0006060776487252754
+    },
+    {
+      "feature": "category__admission_source_id_4",
+      "contribution": 0.0014996757188612479
+    },
+    {
+      "feature": "category__admission_source_id_5",
+      "contribution": 0.00040411872984858106
+    },
+    {
+      "feature": "category__admission_source_id_6",
+      "contribution": 0.0030958205851266177
+    },
+    {
+      "feature": "category__admission_source_id_7",
+      "contribution": 0.012833186683984107
+    },
+    {
+      "feature": "category__admission_source_id_Unknown",
+      "contribution": 0.004963666437513824
+    },
+    {
+      "feature": "category__admission_source_id_infrequent_sklearn",
+      "contribution": 0.00020875102174192266
+    },
+    {
+      "feature": "category__discharge_disposition_id_1",
+      "contribution": -0.09522878190275683
+    },
+    {
+      "feature": "category__discharge_disposition_id_13",
+      "contribution": 0.004038556226771621
+    },
+    {
+      "feature": "category__discharge_disposition_id_14",
+      "contribution": 0.0016908858338214356
+    },
+    {
+      "feature": "category__discharge_disposition_id_15",
+      "contribution": -0.0009395737419104053
+    },
+    {
+      "feature": "category__discharge_disposition_id_2",
+      "contribution": -0.00597836779210816
+    },
+    {
+      "feature": "category__discharge_disposition_id_22",
+      "contribution": -0.018608947031707745
+    },
+    {
+      "feature": "category__discharge_disposition_id_23",
+      "contribution": 0.0027275979945843866
+    },
+    {
+      "feature": "category__discharge_disposition_id_28",
+      "contribution": -0.0017634037019762848
+    },
+    {
+      "feature": "category__discharge_disposition_id_3",
+      "contribution": -0.01906162136004201
+    },
+    {
+      "feature": "category__discharge_disposition_id_4",
+      "contribution": 0.0001506225072649826
+    },
+    {
+      "feature": "category__discharge_disposition_id_5",
+      "contribution": -0.007192114165287073
+    },
+    {
+      "feature": "category__discharge_disposition_id_6",
+      "contribution": -0.0059436580163651056
+    },
+    {
+      "feature": "category__discharge_disposition_id_7",
+      "contribution": -0.0007145220150524614
+    },
+    {
+      "feature": "category__discharge_disposition_id_8",
+      "contribution": 0.00013474029488019817
+    },
+    {
+      "feature": "category__discharge_disposition_id_Unknown",
+      "contribution": -0.0019307708913577758
+    },
+    {
+      "feature": "category__discharge_disposition_id_infrequent_sklearn",
+      "contribution": -0.0002214260703207295
+    },
+    {
+      "feature": "category__max_glu_serum_>200",
+      "contribution": -0.00038761259824082625
+    },
+    {
+      "feature": "category__max_glu_serum_>300",
+      "contribution": -0.001695290084631695
+    },
+    {
+      "feature": "category__max_glu_serum_None",
+      "contribution": -0.0034720987808557727
+    },
+    {
+      "feature": "category__max_glu_serum_Norm",
+      "contribution": -0.0011868823871319816
+    },
+    {
+      "feature": "category__A1Cresult_>7",
+      "contribution": 0.0014259892559085148
+    },
+    {
+      "feature": "category__A1Cresult_>8",
+      "contribution": 0.006326653930645513
+    },
+    {
+      "feature": "category__A1Cresult_None",
+      "contribution": 0.010436143026131502
+    },
+    {
+      "feature": "category__A1Cresult_Norm",
+      "contribution": 0.0028361826002837385
+    },
+    {
+      "feature": "category__metformin_Down",
+      "contribution": -0.0008198803319568598
+    },
+    {
+      "feature": "category__metformin_No",
+      "contribution": 0.015768572363956557
+    },
+    {
+      "feature": "category__metformin_Steady",
+      "contribution": 0.015037853566564497
+    },
+    {
+      "feature": "category__metformin_Up",
+      "contribution": 0.00215793249924217
+    },
+    {
+      "feature": "category__repaglinide_No",
+      "contribution": -0.0013242898561233126
+    },
+    {
+      "feature": "category__repaglinide_Steady",
+      "contribution": -0.0011086773720094137
+    },
+    {
+      "feature": "category__repaglinide_Up",
+      "contribution": -0.0002685225279475625
+    },
+    {
+      "feature": "category__repaglinide_infrequent_sklearn",
+      "contribution": 9.354151143970289e-05
+    },
+    {
+      "feature": "category__nateglinide_No",
+      "contribution": -6.684542309438165e-05
+    },
+    {
+      "feature": "category__nateglinide_Steady",
+      "contribution": -8.376858046993712e-05
+    },
+    {
+      "feature": "category__nateglinide_infrequent_sklearn",
+      "contribution": 1.596448390911819e-05
+    },
+    {
+      "feature": "category__chlorpropamide_No",
+      "contribution": 0.00023578960112814946
+    },
+    {
+      "feature": "category__chlorpropamide_Steady",
+      "contribution": 0.00017804612484688758
+    },
+    {
+      "feature": "category__chlorpropamide_infrequent_sklearn",
+      "contribution": 8.590838198400071e-05
+    },
+    {
+      "feature": "category__glimepiride_Down",
+      "contribution": -5.8936624410847286e-05
+    },
+    {
+      "feature": "category__glimepiride_No",
+      "contribution": 0.0026558589746411764
+    },
+    {
+      "feature": "category__glimepiride_Steady",
+      "contribution": 0.0028000928709029918
+    },
+    {
+      "feature": "category__glimepiride_Up",
+      "contribution": -6.675510191867983e-05
+    },
+    {
+      "feature": "category__acetohexamide_No",
+      "contribution": 1.1591695659455688e-05
+    },
+    {
+      "feature": "category__acetohexamide_infrequent_sklearn",
+      "contribution": 1.1591809201624082e-05
+    },
+    {
+      "feature": "category__glipizide_Down",
+      "contribution": -0.0007617388963963819
+    },
+    {
+      "feature": "category__glipizide_No",
+      "contribution": -0.0017820668815687105
+    },
+    {
+      "feature": "category__glipizide_Steady",
+      "contribution": -1.992462208535127e-05
+    },
+    {
+      "feature": "category__glipizide_Up",
+      "contribution": -0.0006851004668982072
+    },
+    {
+      "feature": "category__glyburide_Down",
+      "contribution": 0.0007965600034494767
+    },
+    {
+      "feature": "category__glyburide_No",
+      "contribution": -0.02894417442585871
+    },
+    {
+      "feature": "category__glyburide_Steady",
+      "contribution": 0.0018714710672970852
+    },
+    {
+      "feature": "category__glyburide_Up",
+      "contribution": -0.06531481163975815
+    },
+    {
+      "feature": "category__tolbutamide_No",
+      "contribution": 0.0002707628042707537
+    },
+    {
+      "feature": "category__tolbutamide_infrequent_sklearn",
+      "contribution": 0.0002707627552165442
+    },
+    {
+      "feature": "category__pioglitazone_Down",
+      "contribution": -0.00033520374748508686
+    },
+    {
+      "feature": "category__pioglitazone_No",
+      "contribution": 0.0015021014981400009
+    },
+    {
+      "feature": "category__pioglitazone_Steady",
+      "contribution": 0.0019493340546831825
+    },
+    {
+      "feature": "category__pioglitazone_Up",
+      "contribution": -1.3797282860176203e-05
+    },
+    {
+      "feature": "category__rosiglitazone_Down",
+      "contribution": 0.0003570894097848785
+    },
+    {
+      "feature": "category__rosiglitazone_No",
+      "contribution": 0.0025067080677080183
+    },
+    {
+      "feature": "category__rosiglitazone_Steady",
+      "contribution": 0.001875806181898735
+    },
+    {
+      "feature": "category__rosiglitazone_Up",
+      "contribution": 0.00028318641622522713
+    },
+    {
+      "feature": "category__acarbose_No",
+      "contribution": -0.08187359347957002
+    },
+    {
+      "feature": "category__acarbose_Steady",
+      "contribution": -0.1244396937589853
+    },
+    {
+      "feature": "category__acarbose_infrequent_sklearn",
+      "contribution": -9.577697909148021e-05
+    },
+    {
+      "feature": "category__miglitol_No",
+      "contribution": 7.851492649510407e-05
+    },
+    {
+      "feature": "category__miglitol_infrequent_sklearn",
+      "contribution": 7.855958436563451e-05
+    },
+    {
+      "feature": "category__troglitazone_No",
+      "contribution": 5.0805503307250985e-05
+    },
+    {
+      "feature": "category__troglitazone_infrequent_sklearn",
+      "contribution": 5.080673569035045e-05
+    },
+    {
+      "feature": "category__tolazamide_No",
+      "contribution": -2.7388808618413604e-05
+    },
+    {
+      "feature": "category__tolazamide_infrequent_sklearn",
+      "contribution": -2.741430001474005e-05
+    },
+    {
+      "feature": "category__insulin_Down",
+      "contribution": -0.014394348480944048
+    },
+    {
+      "feature": "category__insulin_No",
+      "contribution": 0.03152613325241743
+    },
+    {
+      "feature": "category__insulin_Steady",
+      "contribution": -0.001882805118373862
+    },
+    {
+      "feature": "category__insulin_Up",
+      "contribution": -0.0032720200788678984
+    },
+    {
+      "feature": "category__glyburide-metformin_No",
+      "contribution": 0.0002212899182052751
+    },
+    {
+      "feature": "category__glyburide-metformin_Steady",
+      "contribution": 0.00015143434561635017
+    },
+    {
+      "feature": "category__glyburide-metformin_infrequent_sklearn",
+      "contribution": 0.00012001833110699672
+    },
+    {
+      "feature": "category__glipizide-metformin_No",
+      "contribution": 0.00011791937371607209
+    },
+    {
+      "feature": "category__glipizide-metformin_infrequent_sklearn",
+      "contribution": 0.00011791739799699264
+    },
+    {
+      "feature": "category__glimepiride-pioglitazone_No",
+      "contribution": 0.0
+    },
+    {
+      "feature": "category__metformin-rosiglitazone_No",
+      "contribution": 3.366686548762944e-05
+    },
+    {
+      "feature": "category__metformin-rosiglitazone_infrequent_sklearn",
+      "contribution": 3.3665810669040425e-05
+    },
+    {
+      "feature": "category__metformin-pioglitazone_No",
+      "contribution": 0.0
+    },
+    {
+      "feature": "category__change_Ch",
+      "contribution": 0.003502984391475223
+    },
+    {
+      "feature": "category__change_No",
+      "contribution": 0.00337583455150488
+    },
+    {
+      "feature": "category__diabetesMed_No",
+      "contribution": 0.015239914331461941
+    },
+    {
+      "feature": "category__diabetesMed_Yes",
+      "contribution": 0.015209755899897382
+    }
+  ]
+}

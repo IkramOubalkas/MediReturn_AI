@@ -1,0 +1,49 @@
+{
+  "model_output": "log_odds",
+  "base_value": -2.1830307148121464,
+  "output": -0.39863125774949953,
+  "prediction": 0.4016412392970976,
+  "additivity_verified": true,
+  "top_contributions": [
+    {
+      "feature": "numeric__number_inpatient",
+      "contribution": 1.929204507724996
+    },
+    {
+      "feature": "category__discharge_disposition_id_1",
+      "contribution": -0.07582586054811159
+    },
+    {
+      "feature": "numeric__number_emergency",
+      "contribution": -0.038234491986240356
+    },
+    {
+      "feature": "category__insulin_Up",
+      "contribution": -0.027080103499264544
+    },
+    {
+      "feature": "category__insulin_No",
+      "contribution": -0.026743203784478767
+    },
+    {
+      "feature": "category__diabetesMed_No",
+      "contribution": -0.025960070143048467
+    },
+    {
+      "feature": "numeric__num_lab_procedures",
+      "contribution": 0.022753981314721033
+    },
+    {
+      "feature": "category__age_[40-50)",
+      "contribution": -0.020078185232015804
+    },
+    {
+      "feature": "numeric__number_outpatient",
+      "contribution": 0.016344257511957637
+    },
+    {
+      "feature": "category__metformin_No",
+      "contribution": 0.0157482764938031
+    }
+  ]
+}

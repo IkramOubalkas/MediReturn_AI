@@ -1,0 +1,14 @@
+{
+  "status": "REJECTED",
+  "synthetic_target_proxy": true,
+  "average_precision_invalid": 1.0,
+  "importance": {
+    "number_inpatient": 0.0,
+    "number_emergency": 0.0,
+    "FORBIDDEN_target_proxy": 0.8849772973664892
+  },
+  "forbidden_features": [
+    "FORBIDDEN_target_proxy"
+  ],
+  "saved_model": false
+}

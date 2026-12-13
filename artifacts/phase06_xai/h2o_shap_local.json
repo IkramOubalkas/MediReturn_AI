@@ -1,0 +1,49 @@
+{
+  "model_id": "GBM_3_AutoML_1_20261213_211455",
+  "prediction": 0.305964926300763,
+  "bias": -2.167898178100586,
+  "log_odds": -0.8190560030743652,
+  "additivity_verified": true,
+  "top_contributions": [
+    {
+      "feature": "number_inpatient",
+      "contribution": 1.6784515380859375
+    },
+    {
+      "feature": "num_lab_procedures",
+      "contribution": 0.108818233013153
+    },
+    {
+      "feature": "insulin",
+      "contribution": -0.1057000085711479
+    },
+    {
+      "feature": "age",
+      "contribution": -0.1037338078022003
+    },
+    {
+      "feature": "discharge_disposition_id",
+      "contribution": -0.075614683330059
+    },
+    {
+      "feature": "time_in_hospital",
+      "contribution": -0.0577347166836261
+    },
+    {
+      "feature": "num_procedures",
+      "contribution": -0.0541488490998744
+    },
+    {
+      "feature": "number_outpatient",
+      "contribution": -0.0381334535777568
+    },
+    {
+      "feature": "number_emergency",
+      "contribution": -0.027140662074089
+    },
+    {
+      "feature": "admission_type_id",
+      "contribution": -0.0218294952064752
+    }
+  ]
+}
