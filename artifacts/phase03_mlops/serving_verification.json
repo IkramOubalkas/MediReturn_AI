@@ -1,0 +1,14 @@
+{
+  "classification": {
+    "model": "models:/medireturn-readmission@reference",
+    "http_status": 200,
+    "samples": 5,
+    "prediction_parity": true
+  },
+  "regression": {
+    "model": "models:/medireturn-duration@reference",
+    "http_status": 200,
+    "samples": 5,
+    "prediction_parity": true
+  }
+}

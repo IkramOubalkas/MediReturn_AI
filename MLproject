@@ -1,0 +1,5 @@
+name: MediReturn_AI
+
+entry_points:
+  main:
+    command: "python -m scripts.mlflow_project"

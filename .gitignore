@@ -1,4 +1,4 @@
-﻿.venv*/
+.venv*/
 venv/
 .env*
 !.env.example
@@ -34,3 +34,6 @@ __pycache__/
 
 !artifacts/phase02_baselines/
 artifacts/phase02_baselines/private/
+
+
+!artifacts/phase03_mlops/

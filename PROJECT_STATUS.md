@@ -42,3 +42,21 @@ Conserver la liste exhaustive des technologies TP01 à TP10 et TP04bis dans AGEN
 
 Avancement global estime : 22 %.
 Prochaine phase : MLflow, Git et DVC.
+
+
+## Phase 3 - MLOps terminee
+
+- DVC : donnees originales versionnees et sauvegardees.
+- Pipeline DVC : prepare, train, evaluate, package.
+- Experimentation boosting-110 executee.
+- MLflow Tracking : 13 experimentations de reference.
+- Model Registry : deux registres et quatre versions.
+- Controles de promotion et rollback verifies.
+- MLflow Projects : reproductibilite des deux modeles.
+- Serving HTTP : deux tests reussis.
+- Serveurs temporaires arretes automatiquement.
+- Tests automatises : 29/29.
+- Cache DVC et stockage local synchronises.
+
+Avancement global estime : 30 %.
+Prochaine phase : FLAML et H2O AutoML.
