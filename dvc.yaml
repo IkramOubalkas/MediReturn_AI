@@ -1,0 +1,144 @@
+stages:
+  prepare:
+    cmd: python -m scripts.prepare
+    deps:
+    - src/phase02.py
+    - src/policy.py
+    - scripts/download.py
+    - params.yaml
+    - data/raw
+    - configs/uci296.json
+    - scripts/prepare.py
+    outs:
+    - data/processed/phase02
+    - artifacts/phase02_baselines/private/classification_manifest.csv
+    - artifacts/phase02_baselines/private/regression_manifest.csv
+    - artifacts/phase02_baselines/checksums.json:
+        cache: false
+    - artifacts/phase02_baselines/schemas.json:
+        cache: false
+    - artifacts/phase02_baselines/preparation.json:
+        cache: false
+  train:
+    cmd:
+    - python -m scripts.train_classification
+    - python -m scripts.train_regression
+    deps:
+    - src/phase02.py
+    - src/policy.py
+    - scripts/download.py
+    - params.yaml
+    - src/baselines.py
+    - scripts/train_classification.py
+    - scripts/train_regression.py
+    - data/processed/phase02
+    - artifacts/phase02_baselines/checksums.json
+    outs:
+    - artifacts/phase02_baselines/private/DummyClassifier.joblib
+    - artifacts/phase02_baselines/private/LogisticRegression.joblib
+    - artifacts/phase02_baselines/private/Balanced.joblib
+    - artifacts/phase02_baselines/private/DecisionTreeClassifier.joblib
+    - artifacts/phase02_baselines/private/RandomForestClassifier.joblib
+    - artifacts/phase02_baselines/private/ExtraTreesClassifier.joblib
+    - artifacts/phase02_baselines/private/HistGradientBoostingClassifier.joblib
+    - artifacts/phase02_baselines/private/DummyRegressor.joblib
+    - artifacts/phase02_baselines/private/Ridge.joblib
+    - artifacts/phase02_baselines/private/DecisionTreeRegressor.joblib
+    - artifacts/phase02_baselines/private/RandomForestRegressor.joblib
+    - artifacts/phase02_baselines/private/ExtraTreesRegressor.joblib
+    - artifacts/phase02_baselines/private/HistGradientBoostingRegressor.joblib
+    - artifacts/phase02_baselines/private/classification_times.json
+    - artifacts/phase02_baselines/private/regression_times.json
+  evaluate:
+    cmd: python -m scripts.evaluate
+    deps:
+    - src/phase02.py
+    - src/policy.py
+    - scripts/download.py
+    - params.yaml
+    - artifacts/phase02_baselines/private/DummyClassifier.joblib
+    - artifacts/phase02_baselines/private/LogisticRegression.joblib
+    - artifacts/phase02_baselines/private/Balanced.joblib
+    - artifacts/phase02_baselines/private/DecisionTreeClassifier.joblib
+    - artifacts/phase02_baselines/private/RandomForestClassifier.joblib
+    - artifacts/phase02_baselines/private/ExtraTreesClassifier.joblib
+    - artifacts/phase02_baselines/private/HistGradientBoostingClassifier.joblib
+    - artifacts/phase02_baselines/private/DummyRegressor.joblib
+    - artifacts/phase02_baselines/private/Ridge.joblib
+    - artifacts/phase02_baselines/private/DecisionTreeRegressor.joblib
+    - artifacts/phase02_baselines/private/RandomForestRegressor.joblib
+    - artifacts/phase02_baselines/private/ExtraTreesRegressor.joblib
+    - artifacts/phase02_baselines/private/HistGradientBoostingRegressor.joblib
+    - artifacts/phase02_baselines/private/classification_times.json
+    - artifacts/phase02_baselines/private/regression_times.json
+    - scripts/evaluate.py
+    - data/processed/phase02
+    - artifacts/phase02_baselines/checksums.json
+    outs:
+    - artifacts/phase02_baselines/private/classification_validation.csv
+    - artifacts/phase02_baselines/private/regression_validation.csv
+    - artifacts/phase02_baselines/classification.csv:
+        cache: false
+    - artifacts/phase02_baselines/regression.csv:
+        cache: false
+    - artifacts/phase02_baselines/selection.json:
+        cache: false
+    - artifacts/phase02_baselines/classification.png:
+        cache: false
+    - artifacts/phase02_baselines/regression.png:
+        cache: false
+    - artifacts/phase02_baselines/confusion.png:
+        cache: false
+    - artifacts/phase02_baselines/roc.png:
+        cache: false
+    - artifacts/phase02_baselines/pr.png:
+        cache: false
+    - artifacts/phase02_baselines/fiabilite.png:
+        cache: false
+    - artifacts/phase02_baselines/durees.png:
+        cache: false
+    - artifacts/phase02_baselines/residus.png:
+        cache: false
+    - artifacts/phase02_baselines/erreurs.png:
+        cache: false
+    metrics:
+    - artifacts/phase02_baselines/classification.json:
+        cache: false
+    - artifacts/phase02_baselines/regression.json:
+        cache: false
+  package:
+    cmd: python -m scripts.package
+    deps:
+    - src/phase02.py
+    - src/policy.py
+    - scripts/download.py
+    - params.yaml
+    - artifacts/phase02_baselines/private/DummyClassifier.joblib
+    - artifacts/phase02_baselines/private/LogisticRegression.joblib
+    - artifacts/phase02_baselines/private/Balanced.joblib
+    - artifacts/phase02_baselines/private/DecisionTreeClassifier.joblib
+    - artifacts/phase02_baselines/private/RandomForestClassifier.joblib
+    - artifacts/phase02_baselines/private/ExtraTreesClassifier.joblib
+    - artifacts/phase02_baselines/private/HistGradientBoostingClassifier.joblib
+    - artifacts/phase02_baselines/private/DummyRegressor.joblib
+    - artifacts/phase02_baselines/private/Ridge.joblib
+    - artifacts/phase02_baselines/private/DecisionTreeRegressor.joblib
+    - artifacts/phase02_baselines/private/RandomForestRegressor.joblib
+    - artifacts/phase02_baselines/private/ExtraTreesRegressor.joblib
+    - artifacts/phase02_baselines/private/HistGradientBoostingRegressor.joblib
+    - artifacts/phase02_baselines/private/classification_validation.csv
+    - artifacts/phase02_baselines/private/regression_validation.csv
+    - scripts/package.py
+    - data/processed/phase02
+    - artifacts/phase02_baselines/checksums.json
+    - artifacts/phase02_baselines/selection.json
+    - artifacts/phase02_baselines/classification.json
+    - artifacts/phase02_baselines/regression.json
+    outs:
+    - models/phase02
+    - artifacts/phase02_baselines/classification_metadata.json:
+        cache: false
+    - artifacts/phase02_baselines/regression_metadata.json:
+        cache: false
+    - artifacts/phase02_baselines/execution.json:
+        cache: false

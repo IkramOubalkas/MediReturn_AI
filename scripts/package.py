@@ -10,6 +10,7 @@ from src.phase02 import (A, B, P, FEATURES, TARGET, WHEN, LOCK, MODELS, OUT, PRI
 
 
 def package():
+    MODELS.mkdir(parents=True, exist_ok=True)
     versions = {n:version(n) for n in ("pandas","numpy","scikit-learn","scipy","joblib",
                                        "threadpoolctl","PyYAML","matplotlib")}
     versions["python"] = platform.python_version()

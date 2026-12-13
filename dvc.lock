@@ -1,0 +1,448 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m scripts.prepare
+    deps:
+    - path: configs/uci296.json
+      hash: md5
+      md5: af2d3fb565beecf8eea0fcf0ae8b9816
+      size: 270
+    - path: data/raw
+      hash: md5
+      md5: 786e3f98ddaf8929cbbf4f5eea08e5ca.dir
+      size: 22332184
+      nfiles: 3
+    - path: params.yaml
+      hash: md5
+      md5: 14447eaeaf7f3f1fc5907244eaf0c382
+      size: 1819
+    - path: scripts/download.py
+      hash: md5
+      md5: 030ebf13c43b8c1906837d2bb25da1d8
+      size: 1739
+    - path: scripts/prepare.py
+      hash: md5
+      md5: bbc7478c8373d594a644aa5020b6122c
+      size: 78
+    - path: src/phase02.py
+      hash: md5
+      md5: fa900cd1b7f8007d09d798b05b763d4f
+      size: 4959
+    - path: src/policy.py
+      hash: md5
+      md5: 93f63cb012afa2f009816f4aec63b8ae
+      size: 2118
+    outs:
+    - path: artifacts/phase02_baselines/checksums.json
+      hash: md5
+      md5: c111ef75934c228121e76611b5e795ab
+      size: 1407
+    - path: artifacts/phase02_baselines/preparation.json
+      hash: md5
+      md5: 90aaeb5d765a46d1a956aa0178f0feea
+      size: 2104
+    - path: artifacts/phase02_baselines/private/classification_manifest.csv
+      hash: md5
+      md5: 2a82beaaf541dd43511f484369395f21
+      size: 5718077
+    - path: artifacts/phase02_baselines/private/regression_manifest.csv
+      hash: md5
+      md5: 6c1aa68a1dce0eed73832bb94c07faa7
+      size: 5812886
+    - path: artifacts/phase02_baselines/schemas.json
+      hash: md5
+      md5: 662c3c7353f4599c45806401dd79386a
+      size: 1010
+    - path: data/processed/phase02
+      hash: md5
+      md5: 46f954fd718d882f2dc4ffe3880dc1d7.dir
+      size: 14228665
+      nfiles: 12
+  train:
+    cmd:
+    - python -m scripts.train_classification
+    - python -m scripts.train_regression
+    deps:
+    - path: artifacts/phase02_baselines/checksums.json
+      hash: md5
+      md5: c111ef75934c228121e76611b5e795ab
+      size: 1407
+    - path: data/processed/phase02
+      hash: md5
+      md5: 46f954fd718d882f2dc4ffe3880dc1d7.dir
+      size: 14228665
+      nfiles: 12
+    - path: params.yaml
+      hash: md5
+      md5: 14447eaeaf7f3f1fc5907244eaf0c382
+      size: 1819
+    - path: scripts/download.py
+      hash: md5
+      md5: 030ebf13c43b8c1906837d2bb25da1d8
+      size: 1739
+    - path: scripts/train_classification.py
+      hash: md5
+      md5: e2d21dce50148713dedc7ff63600925e
+      size: 92
+    - path: scripts/train_regression.py
+      hash: md5
+      md5: cc610c016cd7687f6e8bc2bb126bcd02
+      size: 88
+    - path: src/baselines.py
+      hash: md5
+      md5: c0acb972436fddd76db3704316e36e6d
+      size: 2082
+    - path: src/phase02.py
+      hash: md5
+      md5: fa900cd1b7f8007d09d798b05b763d4f
+      size: 4959
+    - path: src/policy.py
+      hash: md5
+      md5: 93f63cb012afa2f009816f4aec63b8ae
+      size: 2118
+    outs:
+    - path: artifacts/phase02_baselines/private/Balanced.joblib
+      hash: md5
+      md5: 75ff77ad0fc76281b2cd783bf62e79d7
+      size: 16314
+    - path: artifacts/phase02_baselines/private/DecisionTreeClassifier.joblib
+      hash: md5
+      md5: 1f3fb14f33523c6d33ab84aaaaf565a3
+      size: 35364
+    - path: artifacts/phase02_baselines/private/DecisionTreeRegressor.joblib
+      hash: md5
+      md5: ea9ba7b7bc978f7ccc927de523612958
+      size: 15468
+    - path: artifacts/phase02_baselines/private/DummyClassifier.joblib
+      hash: md5
+      md5: 6c05a4a75e298e5d367f54b1bbb56a32
+      size: 15026
+    - path: artifacts/phase02_baselines/private/DummyRegressor.joblib
+      hash: md5
+      md5: ce694b331b02774b5b93d64834dc2c7e
+      size: 5274
+    - path: artifacts/phase02_baselines/private/ExtraTreesClassifier.joblib
+      hash: md5
+      md5: 77728a15e91fe8018795c6062fa91c5a
+      size: 4430475
+    - path: artifacts/phase02_baselines/private/ExtraTreesRegressor.joblib
+      hash: md5
+      md5: 1e627a991581ca3c3b43ab05f1fc1f11
+      size: 4688291
+    - path: 
+        artifacts/phase02_baselines/private/HistGradientBoostingClassifier.joblib
+      hash: md5
+      md5: d89607e69aa85988536881cfec298e2d
+      size: 353458
+    - path: 
+        artifacts/phase02_baselines/private/HistGradientBoostingRegressor.joblib
+      hash: md5
+      md5: aedf81f5246556c9bac01efb5eb74f29
+      size: 335698
+    - path: artifacts/phase02_baselines/private/LogisticRegression.joblib
+      hash: md5
+      md5: 57cd80acf3d123ce0384f620fc324805
+      size: 16314
+    - path: artifacts/phase02_baselines/private/RandomForestClassifier.joblib
+      hash: md5
+      md5: b1a6a29cd2074dd10dc97b9ce8250009
+      size: 4594315
+    - path: artifacts/phase02_baselines/private/RandomForestRegressor.joblib
+      hash: md5
+      md5: 3723c3856273a34aa33919847ff8930f
+      size: 4299331
+    - path: artifacts/phase02_baselines/private/Ridge.joblib
+      hash: md5
+      md5: 85c0df2d9b863bef22f3131ec1a1fe83
+      size: 5717
+    - path: artifacts/phase02_baselines/private/classification_times.json
+      hash: md5
+      md5: d64f2e2c6d3a50d056824b6d46bc951f
+      size: 324
+    - path: artifacts/phase02_baselines/private/regression_times.json
+      hash: md5
+      md5: 42b965ed16e8ac9ed454cc78f775b648
+      size: 273
+  evaluate:
+    cmd: python -m scripts.evaluate
+    deps:
+    - path: artifacts/phase02_baselines/checksums.json
+      hash: md5
+      md5: c111ef75934c228121e76611b5e795ab
+      size: 1407
+    - path: artifacts/phase02_baselines/private/Balanced.joblib
+      hash: md5
+      md5: 75ff77ad0fc76281b2cd783bf62e79d7
+      size: 16314
+    - path: artifacts/phase02_baselines/private/DecisionTreeClassifier.joblib
+      hash: md5
+      md5: 1f3fb14f33523c6d33ab84aaaaf565a3
+      size: 35364
+    - path: artifacts/phase02_baselines/private/DecisionTreeRegressor.joblib
+      hash: md5
+      md5: ea9ba7b7bc978f7ccc927de523612958
+      size: 15468
+    - path: artifacts/phase02_baselines/private/DummyClassifier.joblib
+      hash: md5
+      md5: 6c05a4a75e298e5d367f54b1bbb56a32
+      size: 15026
+    - path: artifacts/phase02_baselines/private/DummyRegressor.joblib
+      hash: md5
+      md5: ce694b331b02774b5b93d64834dc2c7e
+      size: 5274
+    - path: artifacts/phase02_baselines/private/ExtraTreesClassifier.joblib
+      hash: md5
+      md5: 77728a15e91fe8018795c6062fa91c5a
+      size: 4430475
+    - path: artifacts/phase02_baselines/private/ExtraTreesRegressor.joblib
+      hash: md5
+      md5: 1e627a991581ca3c3b43ab05f1fc1f11
+      size: 4688291
+    - path: 
+        artifacts/phase02_baselines/private/HistGradientBoostingClassifier.joblib
+      hash: md5
+      md5: d89607e69aa85988536881cfec298e2d
+      size: 353458
+    - path: 
+        artifacts/phase02_baselines/private/HistGradientBoostingRegressor.joblib
+      hash: md5
+      md5: aedf81f5246556c9bac01efb5eb74f29
+      size: 335698
+    - path: artifacts/phase02_baselines/private/LogisticRegression.joblib
+      hash: md5
+      md5: 57cd80acf3d123ce0384f620fc324805
+      size: 16314
+    - path: artifacts/phase02_baselines/private/RandomForestClassifier.joblib
+      hash: md5
+      md5: b1a6a29cd2074dd10dc97b9ce8250009
+      size: 4594315
+    - path: artifacts/phase02_baselines/private/RandomForestRegressor.joblib
+      hash: md5
+      md5: 3723c3856273a34aa33919847ff8930f
+      size: 4299331
+    - path: artifacts/phase02_baselines/private/Ridge.joblib
+      hash: md5
+      md5: 85c0df2d9b863bef22f3131ec1a1fe83
+      size: 5717
+    - path: artifacts/phase02_baselines/private/classification_times.json
+      hash: md5
+      md5: d64f2e2c6d3a50d056824b6d46bc951f
+      size: 324
+    - path: artifacts/phase02_baselines/private/regression_times.json
+      hash: md5
+      md5: 42b965ed16e8ac9ed454cc78f775b648
+      size: 273
+    - path: data/processed/phase02
+      hash: md5
+      md5: 46f954fd718d882f2dc4ffe3880dc1d7.dir
+      size: 14228665
+      nfiles: 12
+    - path: params.yaml
+      hash: md5
+      md5: 14447eaeaf7f3f1fc5907244eaf0c382
+      size: 1819
+    - path: scripts/download.py
+      hash: md5
+      md5: 030ebf13c43b8c1906837d2bb25da1d8
+      size: 1739
+    - path: scripts/evaluate.py
+      hash: md5
+      md5: ba0dac91e0c0f5d483ebea0002511bc8
+      size: 5706
+    - path: src/phase02.py
+      hash: md5
+      md5: fa900cd1b7f8007d09d798b05b763d4f
+      size: 4959
+    - path: src/policy.py
+      hash: md5
+      md5: 93f63cb012afa2f009816f4aec63b8ae
+      size: 2118
+    outs:
+    - path: artifacts/phase02_baselines/classification.csv
+      hash: md5
+      md5: b2bd775a18a56acd6df523b0c31ead2a
+      size: 1718
+    - path: artifacts/phase02_baselines/classification.json
+      hash: md5
+      md5: 0a247151ba30105f2aacf04cf65ce6ac
+      size: 3413
+    - path: artifacts/phase02_baselines/classification.png
+      hash: md5
+      md5: f90134cd4dcabcab75dc759762f35a58
+      size: 42715
+    - path: artifacts/phase02_baselines/confusion.png
+      hash: md5
+      md5: 65b33c068d8c6bd053b1b2e0ba987e4f
+      size: 87763
+    - path: artifacts/phase02_baselines/durees.png
+      hash: md5
+      md5: ccb002111440df6696c2a7aab4d92402
+      size: 53227
+    - path: artifacts/phase02_baselines/erreurs.png
+      hash: md5
+      md5: 86bb6938a3023991fd782e5b1c1de403
+      size: 33964
+    - path: artifacts/phase02_baselines/fiabilite.png
+      hash: md5
+      md5: 91a17d17e2d516521fa8fe54e517d81d
+      size: 94063
+    - path: artifacts/phase02_baselines/pr.png
+      hash: md5
+      md5: 5e523c4764086e2cb29afb30ecd366d8
+      size: 104986
+    - path: artifacts/phase02_baselines/private/classification_validation.csv
+      hash: md5
+      md5: c60da5e3a5b795c9f696d20494a9a05b
+      size: 2313523
+    - path: artifacts/phase02_baselines/private/regression_validation.csv
+      hash: md5
+      md5: 566f7367ec81cb806a24ae2a1ac6be95
+      size: 1486834
+    - path: artifacts/phase02_baselines/regression.csv
+      hash: md5
+      md5: f05783b2ab21d97d1160ff07060d2094
+      size: 837
+    - path: artifacts/phase02_baselines/regression.json
+      hash: md5
+      md5: c393dde55f0f81107cf5e2306d9dd0d1
+      size: 1424
+    - path: artifacts/phase02_baselines/regression.png
+      hash: md5
+      md5: c46abeb59d108716c49bee7f372dd997
+      size: 38603
+    - path: artifacts/phase02_baselines/residus.png
+      hash: md5
+      md5: 5951d2d978ec89bcd78aa74b019f26fa
+      size: 34454
+    - path: artifacts/phase02_baselines/roc.png
+      hash: md5
+      md5: ce01bf9223ff6d3afbfc207fd7dce12b
+      size: 109623
+    - path: artifacts/phase02_baselines/selection.json
+      hash: md5
+      md5: 3c7b86d8f96e75a7058a09859c4fc65e
+      size: 93
+  package:
+    cmd: python -m scripts.package
+    deps:
+    - path: artifacts/phase02_baselines/checksums.json
+      hash: md5
+      md5: c111ef75934c228121e76611b5e795ab
+      size: 1407
+    - path: artifacts/phase02_baselines/classification.json
+      hash: md5
+      md5: 0a247151ba30105f2aacf04cf65ce6ac
+      size: 3413
+    - path: artifacts/phase02_baselines/private/Balanced.joblib
+      hash: md5
+      md5: 75ff77ad0fc76281b2cd783bf62e79d7
+      size: 16314
+    - path: artifacts/phase02_baselines/private/DecisionTreeClassifier.joblib
+      hash: md5
+      md5: 1f3fb14f33523c6d33ab84aaaaf565a3
+      size: 35364
+    - path: artifacts/phase02_baselines/private/DecisionTreeRegressor.joblib
+      hash: md5
+      md5: ea9ba7b7bc978f7ccc927de523612958
+      size: 15468
+    - path: artifacts/phase02_baselines/private/DummyClassifier.joblib
+      hash: md5
+      md5: 6c05a4a75e298e5d367f54b1bbb56a32
+      size: 15026
+    - path: artifacts/phase02_baselines/private/DummyRegressor.joblib
+      hash: md5
+      md5: ce694b331b02774b5b93d64834dc2c7e
+      size: 5274
+    - path: artifacts/phase02_baselines/private/ExtraTreesClassifier.joblib
+      hash: md5
+      md5: 77728a15e91fe8018795c6062fa91c5a
+      size: 4430475
+    - path: artifacts/phase02_baselines/private/ExtraTreesRegressor.joblib
+      hash: md5
+      md5: 1e627a991581ca3c3b43ab05f1fc1f11
+      size: 4688291
+    - path: 
+        artifacts/phase02_baselines/private/HistGradientBoostingClassifier.joblib
+      hash: md5
+      md5: d89607e69aa85988536881cfec298e2d
+      size: 353458
+    - path: 
+        artifacts/phase02_baselines/private/HistGradientBoostingRegressor.joblib
+      hash: md5
+      md5: aedf81f5246556c9bac01efb5eb74f29
+      size: 335698
+    - path: artifacts/phase02_baselines/private/LogisticRegression.joblib
+      hash: md5
+      md5: 57cd80acf3d123ce0384f620fc324805
+      size: 16314
+    - path: artifacts/phase02_baselines/private/RandomForestClassifier.joblib
+      hash: md5
+      md5: b1a6a29cd2074dd10dc97b9ce8250009
+      size: 4594315
+    - path: artifacts/phase02_baselines/private/RandomForestRegressor.joblib
+      hash: md5
+      md5: 3723c3856273a34aa33919847ff8930f
+      size: 4299331
+    - path: artifacts/phase02_baselines/private/Ridge.joblib
+      hash: md5
+      md5: 85c0df2d9b863bef22f3131ec1a1fe83
+      size: 5717
+    - path: artifacts/phase02_baselines/private/classification_validation.csv
+      hash: md5
+      md5: c60da5e3a5b795c9f696d20494a9a05b
+      size: 2313523
+    - path: artifacts/phase02_baselines/private/regression_validation.csv
+      hash: md5
+      md5: 566f7367ec81cb806a24ae2a1ac6be95
+      size: 1486834
+    - path: artifacts/phase02_baselines/regression.json
+      hash: md5
+      md5: c393dde55f0f81107cf5e2306d9dd0d1
+      size: 1424
+    - path: artifacts/phase02_baselines/selection.json
+      hash: md5
+      md5: 3c7b86d8f96e75a7058a09859c4fc65e
+      size: 93
+    - path: data/processed/phase02
+      hash: md5
+      md5: 46f954fd718d882f2dc4ffe3880dc1d7.dir
+      size: 14228665
+      nfiles: 12
+    - path: params.yaml
+      hash: md5
+      md5: 14447eaeaf7f3f1fc5907244eaf0c382
+      size: 1819
+    - path: scripts/download.py
+      hash: md5
+      md5: 030ebf13c43b8c1906837d2bb25da1d8
+      size: 1739
+    - path: scripts/package.py
+      hash: md5
+      md5: 2a0209cba66743e99a3cb988eb042f63
+      size: 2612
+    - path: src/phase02.py
+      hash: md5
+      md5: fa900cd1b7f8007d09d798b05b763d4f
+      size: 4959
+    - path: src/policy.py
+      hash: md5
+      md5: 93f63cb012afa2f009816f4aec63b8ae
+      size: 2118
+    outs:
+    - path: artifacts/phase02_baselines/classification_metadata.json
+      hash: md5
+      md5: f6722e605c88fe676ecb0913137e3dfb
+      size: 7430
+    - path: artifacts/phase02_baselines/execution.json
+      hash: md5
+      md5: 417e16d9ede9974429271a11cdcc0011
+      size: 9103
+    - path: artifacts/phase02_baselines/regression_metadata.json
+      hash: md5
+      md5: a736bb89c1b7aa90f7877890b4e64e3f
+      size: 4995
+    - path: models/phase02
+      hash: md5
+      md5: 28bdedbd48f39a9ad2506a41b6c558f3.dir
+      size: 153558
+      nfiles: 4

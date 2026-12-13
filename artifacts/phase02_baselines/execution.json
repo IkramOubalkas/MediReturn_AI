@@ -1,5 +1,5 @@
 {
-  "utc": "2026-12-13T19:30:55.778477+00:00",
+  "utc": "2026-12-13T19:48:20.247517+00:00",
   "versions": {
     "pandas": "2.3.3",
     "numpy": "2.2.6",
@@ -190,7 +190,7 @@
     "scripts\\download.py": "bebdd48f29325fbc8bbf573da05cd775d4b64a096927abdb717445e2a52957b4",
     "scripts\\eda.py": "7abe2b666ca904c244e621c3790a76d769134c2340a763520d5cbe906011d9b3",
     "scripts\\evaluate.py": "1675e0bb09fe425b5d4158df89557b6f74f667019efb5158f934f14516ef56c1",
-    "scripts\\package.py": "8b3c4bdd5bde085731eeed512f0fd1e24788185d4011753002c2d3845ed5726a",
+    "scripts\\package.py": "e3ab31c7ad0601d6770ff6d735615f20a22f03e77ec5ae8e094ab8261e4bb9bd",
     "scripts\\prepare.py": "669723d871e9d087e6c9659935e8e586d1e7f1715f482ff93809268fd80475f0",
     "scripts\\train_classification.py": "469b8cafe2af924726615845f5096c2a43b4c98067004c4f550299d5f4688f3b",
     "scripts\\train_regression.py": "7d4e80ce14e64990d2288a911dede8f0badcc6d48b32240b8a85f346a82e3c35"
