@@ -31,3 +31,6 @@ __pycache__/
 *.log
 .github/modernize/.runtime/
 
+
+!artifacts/phase02_baselines/
+artifacts/phase02_baselines/private/

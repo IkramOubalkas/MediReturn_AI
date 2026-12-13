@@ -1,0 +1,34 @@
+﻿seed: 42
+threads: 2
+split: {function: src.policy.split, salt: medi-v1, percentages: [70, 15, 15]}
+death: [11, 19, 20, 21]
+hospice: [13, 14]
+audit_only: [race, gender]
+admission: [age, admission_type_id, admission_source_id, number_outpatient, number_emergency, number_inpatient]
+discharge_extra:
+  [time_in_hospital, discharge_disposition_id, num_lab_procedures, num_procedures,
+   num_medications, max_glu_serum, A1Cresult, metformin, repaglinide, nateglinide,
+   chlorpropamide, glimepiride, acetohexamide, glipizide, glyburide, tolbutamide,
+   pioglitazone, rosiglitazone, acarbose, miglitol, troglitazone, tolazamide,
+   insulin, glyburide-metformin, glipizide-metformin, glimepiride-pioglitazone,
+   metformin-rosiglitazone, metformin-pioglitazone, change, diabetesMed]
+numeric: [number_outpatient, number_emergency, number_inpatient, time_in_hospital, num_lab_procedures, num_procedures, num_medications]
+encoder: {min_frequency: 40, max_categories: 24}
+classification:
+  DummyClassifier: {strategy: prior}
+  LogisticRegression: {max_iter: 500}
+  Balanced: {max_iter: 500, class_weight: balanced}
+  DecisionTreeClassifier: {max_depth: 8, min_samples_leaf: 60}
+  RandomForestClassifier: &forest {n_estimators: 60, max_depth: 14, min_samples_leaf: 12}
+  ExtraTreesClassifier: *forest
+  HistGradientBoostingClassifier: &hist {max_iter: 90, learning_rate: 0.08, early_stopping: false}
+regression:
+  DummyRegressor: {strategy: median}
+  Ridge: {alpha: 1.0, solver: lsqr}
+  DecisionTreeRegressor: {max_depth: 7, min_samples_leaf: 80}
+  RandomForestRegressor: *forest
+  ExtraTreesRegressor: *forest
+  HistGradientBoostingRegressor: *hist
+metrics:
+  classification: [average_precision, recall, f1, brier, accuracy, balanced_accuracy, precision, f1_macro, roc_auc, tn, fp, fn, tp]
+  regression: [mae, rmse, r2, medae]

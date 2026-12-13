@@ -1,4 +1,4 @@
-﻿Act as a senior AI engineer, full-stack developer and MLOps architect.
+Act as a senior AI engineer, full-stack developer and MLOps architect.
 
 We are building an advanced fifth-year AI engineering academic project called MediReturn AI.
 
@@ -286,3 +286,18 @@ IMPORTANT EXECUTION RULES:
 - If a command fails, diagnose and fix the problem before continuing.
 
 
+## Parcours apres detection d'un risque eleve
+
+Le site en francais doit generer une alerte, signaler le
+dossier pour examen humain et proposer un programme de
+suivi simule sur 30 jours.
+
+Le professionnel valide ou modifie le programme.
+Le site permet de planifier les taches, les rendez-vous
+et les rappels, puis d'enregistrer le resultat final.
+
+Aucune prescription ni modification autonome de traitement.
+Toutes les comparaisons de modeles et metriques techniques
+restent reservees a la presentation finale.
+
+Sept pages principales. Aucun rapport PDF obligatoire.

@@ -1,0 +1,302 @@
+{
+  "algorithm": "HistGradientBoostingClassifier",
+  "target": "readmitted == '<30'",
+  "available_at": "sortie",
+  "features": [
+    "age",
+    "admission_type_id",
+    "admission_source_id",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "time_in_hospital",
+    "discharge_disposition_id",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "max_glu_serum",
+    "A1Cresult",
+    "metformin",
+    "repaglinide",
+    "nateglinide",
+    "chlorpropamide",
+    "glimepiride",
+    "acetohexamide",
+    "glipizide",
+    "glyburide",
+    "tolbutamide",
+    "pioglitazone",
+    "rosiglitazone",
+    "acarbose",
+    "miglitol",
+    "troglitazone",
+    "tolazamide",
+    "insulin",
+    "glyburide-metformin",
+    "glipizide-metformin",
+    "glimepiride-pioglitazone",
+    "metformin-rosiglitazone",
+    "metformin-pioglitazone",
+    "change",
+    "diabetesMed"
+  ],
+  "types": {
+    "age": "object",
+    "admission_type_id": "object",
+    "admission_source_id": "object",
+    "number_outpatient": "int64",
+    "number_emergency": "int64",
+    "number_inpatient": "int64",
+    "time_in_hospital": "int64",
+    "discharge_disposition_id": "object",
+    "num_lab_procedures": "int64",
+    "num_procedures": "int64",
+    "num_medications": "int64",
+    "max_glu_serum": "object",
+    "A1Cresult": "object",
+    "metformin": "object",
+    "repaglinide": "object",
+    "nateglinide": "object",
+    "chlorpropamide": "object",
+    "glimepiride": "object",
+    "acetohexamide": "object",
+    "glipizide": "object",
+    "glyburide": "object",
+    "tolbutamide": "object",
+    "pioglitazone": "object",
+    "rosiglitazone": "object",
+    "acarbose": "object",
+    "miglitol": "object",
+    "troglitazone": "object",
+    "tolazamide": "object",
+    "insulin": "object",
+    "glyburide-metformin": "object",
+    "glipizide-metformin": "object",
+    "glimepiride-pioglitazone": "object",
+    "metformin-rosiglitazone": "object",
+    "metformin-pioglitazone": "object",
+    "change": "object",
+    "diabetesMed": "object"
+  },
+  "dataset": {
+    "IDS_mapping.csv": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e",
+    "diabetic_data.csv": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "uci296.zip": "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a"
+  },
+  "parameters": {
+    "categorical_features": "from_dtype",
+    "class_weight": null,
+    "early_stopping": false,
+    "interaction_cst": null,
+    "l2_regularization": 0.0,
+    "learning_rate": 0.08,
+    "loss": "log_loss",
+    "max_bins": 255,
+    "max_depth": null,
+    "max_features": 1.0,
+    "max_iter": 90,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "monotonic_cst": null,
+    "n_iter_no_change": 10,
+    "random_state": 42,
+    "scoring": "loss",
+    "tol": 1e-07,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "config": {
+    "seed": 42,
+    "threads": 2,
+    "split": {
+      "function": "src.policy.split",
+      "salt": "medi-v1",
+      "percentages": [
+        70,
+        15,
+        15
+      ]
+    },
+    "death": [
+      11,
+      19,
+      20,
+      21
+    ],
+    "hospice": [
+      13,
+      14
+    ],
+    "audit_only": [
+      "race",
+      "gender"
+    ],
+    "admission": [
+      "age",
+      "admission_type_id",
+      "admission_source_id",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient"
+    ],
+    "discharge_extra": [
+      "time_in_hospital",
+      "discharge_disposition_id",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "max_glu_serum",
+      "A1Cresult",
+      "metformin",
+      "repaglinide",
+      "nateglinide",
+      "chlorpropamide",
+      "glimepiride",
+      "acetohexamide",
+      "glipizide",
+      "glyburide",
+      "tolbutamide",
+      "pioglitazone",
+      "rosiglitazone",
+      "acarbose",
+      "miglitol",
+      "troglitazone",
+      "tolazamide",
+      "insulin",
+      "glyburide-metformin",
+      "glipizide-metformin",
+      "glimepiride-pioglitazone",
+      "metformin-rosiglitazone",
+      "metformin-pioglitazone",
+      "change",
+      "diabetesMed"
+    ],
+    "numeric": [
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications"
+    ],
+    "encoder": {
+      "min_frequency": 40,
+      "max_categories": 24
+    },
+    "classification": {
+      "DummyClassifier": {
+        "strategy": "prior"
+      },
+      "LogisticRegression": {
+        "max_iter": 500
+      },
+      "Balanced": {
+        "max_iter": 500,
+        "class_weight": "balanced"
+      },
+      "DecisionTreeClassifier": {
+        "max_depth": 8,
+        "min_samples_leaf": 60
+      },
+      "RandomForestClassifier": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "ExtraTreesClassifier": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "HistGradientBoostingClassifier": {
+        "max_iter": 90,
+        "learning_rate": 0.08,
+        "early_stopping": false
+      }
+    },
+    "regression": {
+      "DummyRegressor": {
+        "strategy": "median"
+      },
+      "Ridge": {
+        "alpha": 1.0,
+        "solver": "lsqr"
+      },
+      "DecisionTreeRegressor": {
+        "max_depth": 7,
+        "min_samples_leaf": 80
+      },
+      "RandomForestRegressor": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "ExtraTreesRegressor": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "HistGradientBoostingRegressor": {
+        "max_iter": 90,
+        "learning_rate": 0.08,
+        "early_stopping": false
+      }
+    },
+    "metrics": {
+      "classification": [
+        "average_precision",
+        "recall",
+        "f1",
+        "brier",
+        "accuracy",
+        "balanced_accuracy",
+        "precision",
+        "f1_macro",
+        "roc_auc",
+        "tn",
+        "fp",
+        "fn",
+        "tp"
+      ],
+      "regression": [
+        "mae",
+        "rmse",
+        "r2",
+        "medae"
+      ]
+    }
+  },
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.7",
+    "python": "3.11.9"
+  },
+  "validation": {
+    "average_precision": 0.22876680595614798,
+    "recall": 0.007009345794392523,
+    "f1": 0.0138328530259366,
+    "brier": 0.09667559269684986,
+    "accuracy": 0.8853063413326183,
+    "balanced_accuracy": 0.50308819553842,
+    "precision": 0.5217391304347826,
+    "f1_macro": 0.4764726700630199,
+    "roc_auc": 0.6731973465756856,
+    "tn": 13195,
+    "fp": 11,
+    "fn": 1700,
+    "tp": 12,
+    "fit_s": 9.005166900111362,
+    "predict_us_row": 146.07044510138303
+  },
+  "sha256": "4e5410d6a466b7d10c5d8d1a272cb97d1e34cef49656667f5046eb5f96031fe8",
+  "reload_exact": true,
+  "status": "Académique, non validé en clinique"
+}

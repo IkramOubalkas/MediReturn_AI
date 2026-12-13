@@ -1,0 +1,16 @@
+{
+  "classification_manifest.csv": "66779d11f4387faf841c4d14e210fa53c005e350d727a1520f68702e267d6d07",
+  "classification_train_X.csv": "bb47e888b7762dbda2dd1ba32f5539cb566e67a96d7f6e3d8c984b3f441e1a4c",
+  "classification_train_y.csv": "315ba929364a61a0e5466e7eeb2029628a8ada02ea53159e20f65e9f1a2d7e33",
+  "classification_validation_X.csv": "77fe166f325390f882df784673f99499b4560af320746649e27056916f39dd78",
+  "classification_validation_y.csv": "b33032cb3e3b01a35055d3f2dc119dad38fcc2dfbf66ed0941913fa48602643c",
+  "classification_test_X.csv": "18f65065cfffa6ba930c256dd610158bffa2d8311cca156f16382081af31dc6b",
+  "classification_test_y.csv": "de56feae2607a4681daddb9ed023a24ca5e9b99a2f4034cdcc2c14c430d8afe8",
+  "regression_manifest.csv": "b899985edd03d454368620bd37600219ef88874b2ce208016238ba057f0b6352",
+  "regression_train_X.csv": "3d8080bbdaae098c0c9a6d3d5c28fb2f544b7449d5364b23ffe7e752db62f950",
+  "regression_train_y.csv": "7d9a3bd512e045e54f72745b9a66d032d24908498f7fdd10a4b3975179cf0b95",
+  "regression_validation_X.csv": "e0a8571bbe1007758d351c32f33f87f1d2a37b16e6ae84b5d46d3f2437215670",
+  "regression_validation_y.csv": "de07c161926dd7dc00fa59be09fc3169cc3efd3860b60ebd17f0582cf3cc7d44",
+  "regression_test_X.csv": "b4d17175ca1b9f7d79154052f4ab8a73216851b12fd65aacc5e92d5e0e05254b",
+  "regression_test_y.csv": "44b3c66289672aa1513a3c196c40290eb7b4a89478854129133b9a35e09d9c57"
+}

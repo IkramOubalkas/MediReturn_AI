@@ -1,4 +1,4 @@
-﻿# Suivi de MediReturn AI
+# Suivi de MediReturn AI
 
 ## Phase 1 terminée
 
@@ -22,3 +22,23 @@
 | 8 | Conteneurs, Kubernetes local, tests intégrés et démonstration académique |
 
 Conserver la liste exhaustive des technologies TP01 à TP10 et TP04bis dans AGENTS.md. Vérifier la correspondance avec les énoncés des TP lors des phases concernées. Aucun entraînement ni développement du site engagé.
+
+
+## Phase 2 - Validation terminee
+
+- Preparation des deux cohortes terminee.
+- Sept classificateurs et six regresseurs entraines.
+- Evaluation effectuee uniquement sur la validation.
+- Classificateur provisoire : HistGradientBoostingClassifier.
+- Average Precision : 0.228767.
+- Rappel au seuil par defaut : 0.007009.
+- Regression provisoire : DummyRegressor.
+- MAE : 2.262066 jours.
+- Les deux pipelines ont ete sauvegardes et verifies.
+- Les tests des phases 1 et 2 ont reussi.
+- Les performances restent insuffisantes pour un usage clinique.
+- Calibration, seuils et optimisation AutoML restent a realiser.
+- Les donnees de test restent reservees a l'evaluation finale.
+
+Avancement global estime : 22 %.
+Prochaine phase : MLflow, Git et DVC.

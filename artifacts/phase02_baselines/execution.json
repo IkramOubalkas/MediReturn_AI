@@ -1,0 +1,238 @@
+{
+  "utc": "2026-12-13T19:30:55.778477+00:00",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.2.6",
+    "scikit-learn": "1.7.2",
+    "scipy": "1.15.3",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0",
+    "PyYAML": "6.0.3",
+    "matplotlib": "3.10.7",
+    "python": "3.11.9"
+  },
+  "config": {
+    "seed": 42,
+    "threads": 2,
+    "split": {
+      "function": "src.policy.split",
+      "salt": "medi-v1",
+      "percentages": [
+        70,
+        15,
+        15
+      ]
+    },
+    "death": [
+      11,
+      19,
+      20,
+      21
+    ],
+    "hospice": [
+      13,
+      14
+    ],
+    "audit_only": [
+      "race",
+      "gender"
+    ],
+    "admission": [
+      "age",
+      "admission_type_id",
+      "admission_source_id",
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient"
+    ],
+    "discharge_extra": [
+      "time_in_hospital",
+      "discharge_disposition_id",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications",
+      "max_glu_serum",
+      "A1Cresult",
+      "metformin",
+      "repaglinide",
+      "nateglinide",
+      "chlorpropamide",
+      "glimepiride",
+      "acetohexamide",
+      "glipizide",
+      "glyburide",
+      "tolbutamide",
+      "pioglitazone",
+      "rosiglitazone",
+      "acarbose",
+      "miglitol",
+      "troglitazone",
+      "tolazamide",
+      "insulin",
+      "glyburide-metformin",
+      "glipizide-metformin",
+      "glimepiride-pioglitazone",
+      "metformin-rosiglitazone",
+      "metformin-pioglitazone",
+      "change",
+      "diabetesMed"
+    ],
+    "numeric": [
+      "number_outpatient",
+      "number_emergency",
+      "number_inpatient",
+      "time_in_hospital",
+      "num_lab_procedures",
+      "num_procedures",
+      "num_medications"
+    ],
+    "encoder": {
+      "min_frequency": 40,
+      "max_categories": 24
+    },
+    "classification": {
+      "DummyClassifier": {
+        "strategy": "prior"
+      },
+      "LogisticRegression": {
+        "max_iter": 500
+      },
+      "Balanced": {
+        "max_iter": 500,
+        "class_weight": "balanced"
+      },
+      "DecisionTreeClassifier": {
+        "max_depth": 8,
+        "min_samples_leaf": 60
+      },
+      "RandomForestClassifier": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "ExtraTreesClassifier": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "HistGradientBoostingClassifier": {
+        "max_iter": 90,
+        "learning_rate": 0.08,
+        "early_stopping": false
+      }
+    },
+    "regression": {
+      "DummyRegressor": {
+        "strategy": "median"
+      },
+      "Ridge": {
+        "alpha": 1.0,
+        "solver": "lsqr"
+      },
+      "DecisionTreeRegressor": {
+        "max_depth": 7,
+        "min_samples_leaf": 80
+      },
+      "RandomForestRegressor": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "ExtraTreesRegressor": {
+        "n_estimators": 60,
+        "max_depth": 14,
+        "min_samples_leaf": 12
+      },
+      "HistGradientBoostingRegressor": {
+        "max_iter": 90,
+        "learning_rate": 0.08,
+        "early_stopping": false
+      }
+    },
+    "metrics": {
+      "classification": [
+        "average_precision",
+        "recall",
+        "f1",
+        "brier",
+        "accuracy",
+        "balanced_accuracy",
+        "precision",
+        "f1_macro",
+        "roc_auc",
+        "tn",
+        "fp",
+        "fn",
+        "tp"
+      ],
+      "regression": [
+        "mae",
+        "rmse",
+        "r2",
+        "medae"
+      ]
+    }
+  },
+  "dataset": {
+    "IDS_mapping.csv": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e",
+    "diabetic_data.csv": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+    "uci296.zip": "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a"
+  },
+  "selection": {
+    "classification": "HistGradientBoostingClassifier",
+    "regression": "DummyRegressor"
+  },
+  "evaluation": "validation",
+  "sources": {
+    "src\\baselines.py": "3d40e8230b4ac2884a4d743f3581fd18c5ce0ee70db0ff4354fafdb506e52f65",
+    "src\\phase02.py": "1123b609b13282d87ac6fcc0938dc0a9e2ad35ab0734de9a3b5b433c349992f2",
+    "src\\policy.py": "f7045087955307bcf8e4a26a631ae742e35aa7706cdcd098d480cda1c230cb1d",
+    "scripts\\download.py": "bebdd48f29325fbc8bbf573da05cd775d4b64a096927abdb717445e2a52957b4",
+    "scripts\\eda.py": "7abe2b666ca904c244e621c3790a76d769134c2340a763520d5cbe906011d9b3",
+    "scripts\\evaluate.py": "1675e0bb09fe425b5d4158df89557b6f74f667019efb5158f934f14516ef56c1",
+    "scripts\\package.py": "8b3c4bdd5bde085731eeed512f0fd1e24788185d4011753002c2d3845ed5726a",
+    "scripts\\prepare.py": "669723d871e9d087e6c9659935e8e586d1e7f1715f482ff93809268fd80475f0",
+    "scripts\\train_classification.py": "469b8cafe2af924726615845f5096c2a43b4c98067004c4f550299d5f4688f3b",
+    "scripts\\train_regression.py": "7d4e80ce14e64990d2288a911dede8f0badcc6d48b32240b8a85f346a82e3c35"
+  },
+  "outputs": {
+    "checksums.json": "d363a14fc6ff623ce92969997a779f82aeabd414a0470a3cfff125815f4f77b8",
+    "classification.csv": "6d9bb6b8ada7774513b46edf084548f7697be77be1af8a8a46461ebed8985dea",
+    "classification.json": "eecda190c6a92929b3d501aef2e2cc0bf735a5f68c52a8f1cd5cde868a333626",
+    "classification.png": "6085e52c60dcb52eed46bba1eb307d023e8071467af1a27eb16f52f0b546311b",
+    "classification_metadata.json": "0b355af625b5e0d1593607fbaecdac8d8f408d331a3765a6004405e62d9ddd11",
+    "confusion.png": "ec0d95caac470f947702139750a3d35290c5d6b11e1cb53b32d187d2c0eef288",
+    "durees.png": "4d90b9a2a9e2ea812ba80aec47743e74f2128dc2a32ec5b25713fb5c20a52344",
+    "erreurs.png": "c92baf40b3b7fcce542b197c3b095e257be327a2f4f6b345cfbdf2f93fe3189f",
+    "fiabilite.png": "b4b54bc369c839dae550da3300596f8bd4a37898887932fced5c16e5962fbdb7",
+    "pr.png": "80ddbee9dbbbee2d26c04bcea727314579850aeff5b8d8a79694fbbb60213b79",
+    "preparation.json": "38841f2d8cba4b39593a57aabc3b2af2e66bd89a10ff726d08a2445fc521bb22",
+    "regression.csv": "9c7e385a088f300806bf2a9134455a0f586e8bb7ddc177a5b666ae643900f7a4",
+    "regression.json": "db467b03cf6ecf73bdf49fa7809b3e89f2296867afd09ec1dddb9f9d8b36e08d",
+    "regression.png": "efff631a2d5a390844fbf8b522fd726b1487ddc53cbd45a86404a98e1a889ab8",
+    "regression_metadata.json": "f3c8e255adbeb487f461474e49bfc3f91150983cfe6e57ec45151e6d691c2cff",
+    "residus.png": "de6921a0f5816406c9eccde8fa7381688718685292d6b5942bd5cdd1411335f1",
+    "roc.png": "9cbe13662b6e42eb84bc1b8bd3b00028b6c06dfdfe0a3e722480d19406c52565",
+    "schemas.json": "0f4d29b52611a33c4a2c7cec61b8eac0e4bdf3fc434dd1f2f00551d3b431e19f",
+    "selection.json": "957256620dd7aa693beae335339c0cd72cc3879086a5c4289026b35c420c1f7e",
+    "private\\Balanced.joblib": "6df6d2332010b8926f6b345c28680580c87f126a58247d80a6709d0cb8e16a7e",
+    "private\\classification_manifest.csv": "66779d11f4387faf841c4d14e210fa53c005e350d727a1520f68702e267d6d07",
+    "private\\classification_times.json": "ed547213c37fe6600eff26421982aadc64376e033e3fe45d2e2fcf390b474398",
+    "private\\classification_validation.csv": "7d195cd8963a8d54b2debfb2a9c064489b72570f3461dd9123246b28ba8d5953",
+    "private\\DecisionTreeClassifier.joblib": "1cdf99e6f7652d63993ba5d20901b67791487f04b9991959bf1e049ac0315b50",
+    "private\\DecisionTreeRegressor.joblib": "9057134f0ba7d0a6b452e26d2650c8c907dd2733a7932bfe90370f386032203d",
+    "private\\DummyClassifier.joblib": "2c5b55630a16c8db0f49ed828ff186d1b5089d9d48a9e07c593b00acfd52aa6e",
+    "private\\DummyRegressor.joblib": "84c57ce865951be41280ca0c4f1d919970c6d89fb16a4f9367ab7de571e042c8",
+    "private\\ExtraTreesClassifier.joblib": "b567703308637b2d8bd52a7b22a973c440eefe0b9f4d710276aa7422b94a42df",
+    "private\\ExtraTreesRegressor.joblib": "b72acc0316bc203d513a013cc739bf015b85d5e3bf43ba99d53f27e35c0f7046",
+    "private\\HistGradientBoostingClassifier.joblib": "3435cbcf22b4996207de5676582367ff25a7997e46feca9fa410e0ee6cb77a80",
+    "private\\HistGradientBoostingRegressor.joblib": "901a1b407d004b35c960670af2c40adccbfa97c1a2715f3a05a7921d80222d30",
+    "private\\LogisticRegression.joblib": "12602fe5e5e354521906e152637ed92f104ae7a851b92d59517be4db8c206eab",
+    "private\\RandomForestClassifier.joblib": "38be6b69510cc27688c4b342f57a3be3e0a72cdb978e7dfe1e580e94247523db",
+    "private\\RandomForestRegressor.joblib": "0f76c385e1b99dfb546911a85520f447896a268194fc909b3a2b8a19d30204f2",
+    "private\\regression_manifest.csv": "b899985edd03d454368620bd37600219ef88874b2ce208016238ba057f0b6352",
+    "private\\regression_times.json": "ec96769f3b86a6abb820df23785d7b467e512ea40ce697e98f5390e21859eabb",
+    "private\\regression_validation.csv": "c4226f38c717ebb665217176f518e6f40d985fe772d2bc7a88a8c50af96848b3",
+    "private\\Ridge.joblib": "d9e8516454006d0d37ef74a493d83de5eb8be1556ccd6a72802eb98566637442"
+  }
+}
