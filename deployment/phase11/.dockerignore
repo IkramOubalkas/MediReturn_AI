@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!inference.py
+!service.py
+!client.py
+!bundle/
+!bundle/**
+!Dockerfile

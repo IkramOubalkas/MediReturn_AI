@@ -1,0 +1,13 @@
+import { defineConfig } from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
+import https from 'node:https';
+import {demoSession} from './demo-session.mjs';
+const root=path.resolve(process.cwd(),'..');
+const ep=JSON.parse(fs.readFileSync(path.join(root,'artifacts/phase08_api/endpoints.json'),'utf8'));
+const u=new URL(ep.api);
+if(u.protocol!=='https:'||!['127.0.0.1','localhost'].includes(u.hostname)) throw Error('API locale HTTPS requise');
+const cert=fs.readFileSync(ep.certificate), key=fs.readFileSync(path.join(ep.runtime,'server-key.pem'));
+const proxy={'/v1':{target:ep.api,changeOrigin:true,secure:true,agent:new https.Agent({ca:cert})},'/health':{target:ep.api,changeOrigin:true,secure:true,agent:new https.Agent({ca:cert})}};
+const options={host:'127.0.0.1',port:Number(process.env.MEDIRETURN_WEB_PORT||5173),strictPort:true,https:{cert,key},proxy,headers:{'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','Cache-Control':'no-store'}};
+export default defineConfig({plugins:[demoSession(ep,cert,options.port)],server:options,preview:options});

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "medireturn-api",
+    "namespace": "medireturn-demo"
+  },
+  "spec": {
+    "selector": {
+      "app": "medireturn-api"
+    },
+    "ports": [
+      {
+        "port": 8000,
+        "targetPort": 8000
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+export type Task='classification'|'regression';
+export type Role='admin'|'clinicien'|'lecteur';
+export type Values=Record<string,string|number|null>;
+export type Schema=Record<string,{type:'integer'|'string';minimum?:number;maximum?:number;nullable:boolean;values?:string[]}>;
+export type SchemaResponse={champs:Schema;exemple_fictif:Values};
+export type Result={probabilite?:number;revue_humaine?:boolean;duree_estimee_jours?:number;intervalle_jours?:number[];validation_clinique?:boolean};
+export type Prediction={id:string;task:Task;resultat:Result;created_at:string};
+export type Patient={id:string;label:string;created_at:string;predictions?:Prediction[]};
+export type Output={prediction_id:string|null;task:Task;resultat:Result;avertissement:string};
+export type Dash={dossiers:number;predictions:number;predictions_a_revoir:number};
+export type Api=<T>(path:string,options?:RequestInit)=>Promise<T>;

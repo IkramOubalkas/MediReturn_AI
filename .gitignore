@@ -45,3 +45,16 @@ artifacts/phase02_baselines/private/
 MediReturn_Orange/data/
 MediReturn_Orange/results/
 MediReturn_Orange/__pycache__/
+
+/soutenance_finale/
+
+.expo/
+
+*.pfx
+
+*.p12
+
+*.backup-*
+*.bak
+/SHOW_LOGIN.ps1
+.claude/

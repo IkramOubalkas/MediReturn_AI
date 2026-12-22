@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="MediReturn AI — Orange Explain" description="Explication SHAP du candidat Random Forest Orange, pas du modèle MLflow de référence.">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Entraînement" position="(100.0, 160.0)" />
+    <node id="1" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Validation — 250 séjours" position="(100.0, 350.0)" />
+    <node id="2" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="Random Forest — candidat" position="(320.0, 160.0)" />
+    <node id="3" name="Explain Model" qualified_name="orangecontrib.explain.widgets.owexplainmodel.OWExplainModel" project_name="Orange3-Explain" version="" title="Contributions SHAP" position="(550.0, 250.0)" />
+    <node id="4" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Importance des variables" position="(780.0, 250.0)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="1" source_node_id="2" sink_node_id="3" source_channel="Model" sink_channel="Model" enabled="true" />
+    <link id="2" source_node_id="1" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="3" source_node_id="3" sink_node_id="4" source_channel="Scores" sink_channel="Data" enabled="true" />
+  </links>
+  <annotations>
+    <text id="0" type="text/plain" rect="(40.0, 40.0, 850.0, 50.0)" font-family="Arial" font-size="13">Explicabilité du modèle candidat Orange — sélectionner la classe 1 dans Explain Model.</text>
+    <text id="1" type="text/plain" rect="(40.0, 85.0, 850.0, 50.0)" font-family="Arial" font-size="13">Échantillon de validation déterministe. Les contributions ne prouvent pas une causalité.</text>
+  </annotations>
+  <thumbnail />
+  <node_properties>
+    <properties node_id="0" format="pickle">gASVSwEAAAAAAAB9lCiMBnNvdXJjZZRLAIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIxgQzovVXNlcnMvaWtyYW0vT25lRHJpdmUvRGVza3RvcC9NZWRpUmV0dXJuX0FJL01lZGlSZXR1cm5fT3JhbmdlL2RhdGEvY2xhc3NpZmljYXRpb25fdHJhaW4udGFiLmd6lIwGcHJlZml4lIwHYmFzZWRpcpSMB3JlbHBhdGiUjCBkYXRhL2NsYXNzaWZpY2F0aW9uX3RyYWluLnRhYi5nepSMBXRpdGxllIwAlIwFc2hlZXSUaBCMC2ZpbGVfZm9ybWF0lE51YmGMC2FjdGl2ZV9wYXRolGgHjAtfX3ZlcnNpb25fX5RLAXUu</properties>
+    <properties node_id="1" format="pickle">gASVTwEAAAAAAAB9lCiMBnNvdXJjZZRLAIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIxiQzovVXNlcnMvaWtyYW0vT25lRHJpdmUvRGVza3RvcC9NZWRpUmV0dXJuX0FJL01lZGlSZXR1cm5fT3JhbmdlL2RhdGEvY2xhc3NpZmljYXRpb25fZXhwbGFpbi50YWIuZ3qUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJSMImRhdGEvY2xhc3NpZmljYXRpb25fZXhwbGFpbi50YWIuZ3qUjAV0aXRsZZSMAJSMBXNoZWV0lGgQjAtmaWxlX2Zvcm1hdJROdWJhjAthY3RpdmVfcGF0aJRoB4wLX192ZXJzaW9uX1+USwF1Lg==</properties>
+    <properties node_id="2" format="literal">{'n_estimators': 40, 'use_random_state': True, 'use_max_depth': True, 'max_depth': 8, 'use_min_samples_split': True, 'min_samples_split': 20, 'class_weight': False, 'auto_apply': True}</properties>
+  </node_properties>
+</scheme>

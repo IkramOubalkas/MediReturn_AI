@@ -1,0 +1,1 @@
+The runtime generates flows.json with the actual local deployment ID and service ports. The JSON is imported automatically into a project-specific Node-RED user directory, not your existing global installation. The two tabs contain manual retraining, drift simulation, service health checks and incident logging.

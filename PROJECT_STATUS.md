@@ -115,3 +115,29 @@ Prochaine phase : Orange et KNIME.
 
 Avancement estime : 52 %.
 Prochaine phase : Prefect, Node-RED et monitoring.
+
+## Phase 8 - API locale HTTPS verifiee
+
+- Phase 7 : orchestration, rejet, reprise et rollback verifies.
+- API locale, reference figee, JWT, RBAC, SQLite, HTTPS, audit et tests.
+- Comparaison Flask/FastAPI et chargement unique verifies.
+- Non valide cliniquement ; test final reserve.
+- Git et GitHub en pause. KNIME exclu.
+- Conteneur non-root, comparaison multi-processus et controles Orange supplementaires a finaliser.
+
+## Phase 9 - Interface web et integration HTTPS
+
+- Build React TypeScript, sept pages et connexion.
+- Dossiers, historique, tableau de bord, prédictions, CSV, comparaison de profils.
+- Liste de revue limitée aux 50 derniers dossiers.
+- Assistant, tâches de suivi et profils historiques : phase 10.
+- Tests HTTP via proxy HTTPS ; validation visuelle à effectuer.
+- Aucun commit ni push. KNIME exclu.
+
+## Phase 10 - Fonctions avancees
+
+- Acces direct local et verification HTTP.
+- Plans de suivi simules, explications univariees, profils historiques agreges.
+- Assistant documentaire : extraits locaux ; ChromaDB (vecteurs lexicaux).
+- Validation visuelle, verification Ollama/Chroma si repli, conteneurs et test final a terminer.
+- Aucun commit ni push. KNIME exclu.

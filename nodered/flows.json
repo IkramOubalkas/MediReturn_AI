@@ -1,0 +1,451 @@
+[
+  {
+    "id": "mr_trigger",
+    "type": "tab",
+    "label": "MediReturn - Reentrainement",
+    "disabled": false,
+    "info": "Prototype local; aucune promotion clinique"
+  },
+  {
+    "id": "mr_monitor",
+    "type": "tab",
+    "label": "MediReturn - Surveillance",
+    "disabled": false,
+    "info": "Sondes historiques sans identifiant patient"
+  },
+  {
+    "id": "mr_inject",
+    "type": "inject",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 1,
+    "topic": "",
+    "payload": "{}",
+    "payloadType": "json",
+    "z": "mr_trigger",
+    "name": "Lancer le reentrainement",
+    "x": 160,
+    "y": 80,
+    "wires": [
+      [
+        "mr_body"
+      ]
+    ]
+  },
+  {
+    "id": "mr_httpin",
+    "type": "http in",
+    "url": "/medireturn/trigger",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "z": "mr_trigger",
+    "name": "POST test local",
+    "x": 150,
+    "y": 140,
+    "wires": [
+      [
+        "mr_body"
+      ]
+    ]
+  },
+  {
+    "id": "mr_body",
+    "type": "function",
+    "func": "msg.headers={'Content-Type':'application/json'}; msg.payload={parameters:{scenario:'normal'}}; return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "mr_trigger",
+    "name": "Scenario normal",
+    "x": 380,
+    "y": 100,
+    "wires": [
+      [
+        "mr_post"
+      ]
+    ]
+  },
+  {
+    "id": "mr_post",
+    "type": "http request",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:4200/api/deployments/6d80cfed-0442-4d7d-931c-e449289b3818/create_flow_run",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "z": "mr_trigger",
+    "name": "Prefect : creer une execution",
+    "x": 620,
+    "y": 100,
+    "wires": [
+      [
+        "mr_result"
+      ]
+    ]
+  },
+  {
+    "id": "mr_result",
+    "type": "function",
+    "func": "let p=msg.payload; let ok=msg.statusCode>=200 && msg.statusCode<300 && p && p.id; msg.payload=ok?{id:p.id,state:p.state_type||'Scheduled'}:{error:'Prefect request failed',status:msg.statusCode}; msg.statusCode=ok?200:502; return [RED.util.cloneMessage(msg),msg.res?msg:null];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "mr_trigger",
+    "name": "Verifier reponse Prefect",
+    "x": 850,
+    "y": 100,
+    "wires": [
+      [
+        "mr_debug"
+      ],
+      [
+        "mr_response"
+      ]
+    ]
+  },
+  {
+    "id": "mr_debug",
+    "type": "debug",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "z": "mr_trigger",
+    "name": "Execution Prefect",
+    "x": 1090,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "mr_response",
+    "type": "http response",
+    "statusCode": "",
+    "headers": {},
+    "z": "mr_trigger",
+    "name": "Reponse locale",
+    "x": 1080,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "mr_tick",
+    "type": "inject",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "10",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 1,
+    "topic": "",
+    "payload": "{}",
+    "payloadType": "json",
+    "z": "mr_monitor",
+    "name": "Toutes les 10 secondes",
+    "x": 160,
+    "y": 80,
+    "wires": [
+      [
+        "mr_probe"
+      ]
+    ]
+  },
+  {
+    "id": "mr_probe",
+    "type": "http request",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8101/probe",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "z": "mr_monitor",
+    "name": "Sonde du modele",
+    "x": 400,
+    "y": 80,
+    "wires": [
+      [
+        "mr_status"
+      ]
+    ]
+  },
+  {
+    "id": "mr_status",
+    "type": "function",
+    "func": "let p=msg.payload; let valid=msg.statusCode===200 && p && p.status==='ok' && typeof p.high_risk==='boolean'; let event=valid?(p.high_risk?'high_risk_review':'no_high_risk_flag'):'service_unavailable'; msg.payload=JSON.stringify({utc:new Date().toISOString(),event,drift_flags:valid?p.drift_flags:[]}); return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "mr_monitor",
+    "name": "Etat / alerte humaine",
+    "x": 650,
+    "y": 80,
+    "wires": [
+      [
+        "mr_mdebug",
+        "mr_file"
+      ]
+    ]
+  },
+  {
+    "id": "mr_catch",
+    "type": "catch",
+    "scope": [
+      "mr_probe"
+    ],
+    "uncaught": false,
+    "z": "mr_monitor",
+    "name": "Erreur appel modele",
+    "x": 400,
+    "y": 150,
+    "wires": [
+      [
+        "mr_error"
+      ]
+    ]
+  },
+  {
+    "id": "mr_error",
+    "type": "function",
+    "func": "msg.payload=JSON.stringify({utc:new Date().toISOString(),event:'service_unavailable',error:String(msg.error?.message||'network error')}); return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "mr_monitor",
+    "name": "Incident horodate",
+    "x": 650,
+    "y": 150,
+    "wires": [
+      [
+        "mr_mdebug",
+        "mr_file"
+      ]
+    ]
+  },
+  {
+    "id": "mr_mdebug",
+    "type": "debug",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "z": "mr_monitor",
+    "name": "Surveillance",
+    "x": 930,
+    "y": 70,
+    "wires": []
+  },
+  {
+    "id": "mr_file",
+    "type": "file",
+    "filename": "C:\\Users\\ikram\\OneDrive\\Desktop\\MediReturn_AI\\artifacts\\phase07_monitoring\\service_events.jsonl",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "z": "mr_monitor",
+    "name": "Journal local",
+    "x": 930,
+    "y": 150,
+    "wires": []
+  },
+  {
+    "id": "mr_driftbutton",
+    "type": "inject",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 1,
+    "topic": "",
+    "payload": "{}",
+    "payloadType": "json",
+    "z": "mr_monitor",
+    "name": "Simuler un lot decale",
+    "x": 160,
+    "y": 250,
+    "wires": [
+      [
+        "mr_driftprobe"
+      ]
+    ]
+  },
+  {
+    "id": "mr_driftin",
+    "type": "http in",
+    "url": "/medireturn/drift-demo",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "z": "mr_monitor",
+    "name": "POST simulation locale",
+    "x": 160,
+    "y": 310,
+    "wires": [
+      [
+        "mr_driftprobe"
+      ]
+    ]
+  },
+  {
+    "id": "mr_driftprobe",
+    "type": "http request",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8101/drift-demo",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "z": "mr_monitor",
+    "name": "Mesurer derive simulee",
+    "x": 410,
+    "y": 270,
+    "wires": [
+      [
+        "mr_driftgate"
+      ]
+    ]
+  },
+  {
+    "id": "mr_driftgate",
+    "type": "function",
+    "func": "if(msg.statusCode===200 && msg.payload?.simulated_drift===true && msg.payload.drift_flags?.length){msg.headers={'Content-Type':'application/json'}; msg.payload={parameters:{scenario:'drift'}}; return [msg,null];} msg.statusCode=422;msg.payload={error:'No simulated drift detected'};return [null,msg.res?msg:null];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "mr_monitor",
+    "name": "Derive detectee ?",
+    "x": 650,
+    "y": 270,
+    "wires": [
+      [
+        "mr_driftpost"
+      ],
+      [
+        "mr_driftresponse"
+      ]
+    ]
+  },
+  {
+    "id": "mr_driftpost",
+    "type": "http request",
+    "method": "POST",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:4200/api/deployments/6d80cfed-0442-4d7d-931c-e449289b3818/create_flow_run",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "z": "mr_monitor",
+    "name": "Declencher Prefect",
+    "x": 880,
+    "y": 250,
+    "wires": [
+      [
+        "mr_driftresult"
+      ]
+    ]
+  },
+  {
+    "id": "mr_driftresult",
+    "type": "function",
+    "func": "let p=msg.payload;let ok=msg.statusCode>=200&&msg.statusCode<300&&p?.id;msg.payload=ok?{id:p.id,state:p.state_type||'Scheduled'}:{error:'Prefect request failed'};msg.statusCode=ok?200:502;return [RED.util.cloneMessage(msg),msg.res?msg:null];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "z": "mr_monitor",
+    "name": "Verifier execution",
+    "x": 1100,
+    "y": 250,
+    "wires": [
+      [
+        "mr_driftdebug"
+      ],
+      [
+        "mr_driftresponse"
+      ]
+    ]
+  },
+  {
+    "id": "mr_driftdebug",
+    "type": "debug",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "z": "mr_monitor",
+    "name": "Derive / execution",
+    "x": 1340,
+    "y": 210,
+    "wires": []
+  },
+  {
+    "id": "mr_driftresponse",
+    "type": "http response",
+    "statusCode": "",
+    "headers": {},
+    "z": "mr_monitor",
+    "name": "Reponse simulation",
+    "x": 1330,
+    "y": 310,
+    "wires": []
+  }
+]

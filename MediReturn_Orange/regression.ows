@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="MediReturn AI — Durée de séjour à l’admission" description="Validation séparée par patient. Prototype académique non validé cliniquement.">
+  <nodes>
+    <node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Entraînement" position="(100.0, 150.0)" />
+    <node id="1" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Validation (pas test final)" position="(100.0, 280.0)" />
+    <node id="2" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="Comparaison — validation" position="(480.0, 220.0)" />
+    <node id="3" name="Random Forest" qualified_name="Orange.widgets.model.owrandomforest.OWRandomForest" project_name="Orange3" version="" title="Random Forest" position="(290.0, 390.0)" />
+    <node id="4" name="Tree" qualified_name="Orange.widgets.model.owtree.OWTreeLearner" project_name="Orange3" version="" title="Tree" position="(290.0, 485.0)" />
+    <node id="5" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="Linear Regression" position="(290.0, 580.0)" />
+    <node id="6" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Prédictions sur validation" position="(730.0, 450.0)" />
+  </nodes>
+  <links>
+    <link id="0" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" />
+    <link id="1" source_node_id="1" sink_node_id="2" source_channel="Data" sink_channel="Test Data" enabled="true" />
+    <link id="2" source_node_id="3" sink_node_id="2" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="3" source_node_id="4" sink_node_id="2" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="4" source_node_id="5" sink_node_id="2" source_channel="Learner" sink_channel="Learner" enabled="true" />
+    <link id="5" source_node_id="2" sink_node_id="6" source_channel="Predictions" sink_channel="Data" enabled="true" />
+  </links>
+  <annotations>
+    <text id="0" type="text/plain" rect="(45.0, 25.0, 620.0, 50.0)" font-family="Arial" font-size="13">MediReturn AI | Durée de séjour à l’admission</text>
+    <text id="1" type="text/plain" rect="(45.0, 70.0, 850.0, 50.0)" font-family="Arial" font-size="13">Les entrées Data / Test Data correspondent à train / validation. Aucun accès au test final.</text>
+  </annotations>
+  <thumbnail />
+  <node_properties>
+    <properties node_id="0" format="pickle">gASVQwEAAAAAAAB9lCiMBnNvdXJjZZRLAIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIxcQzovVXNlcnMvaWtyYW0vT25lRHJpdmUvRGVza3RvcC9NZWRpUmV0dXJuX0FJL01lZGlSZXR1cm5fT3JhbmdlL2RhdGEvcmVncmVzc2lvbl90cmFpbi50YWIuZ3qUjAZwcmVmaXiUjAdiYXNlZGlylIwHcmVscGF0aJSMHGRhdGEvcmVncmVzc2lvbl90cmFpbi50YWIuZ3qUjAV0aXRsZZSMAJSMBXNoZWV0lGgQjAtmaWxlX2Zvcm1hdJROdWJhjAthY3RpdmVfcGF0aJRoB4wLX192ZXJzaW9uX1+USwF1Lg==</properties>
+    <properties node_id="1" format="pickle">gASVTQEAAAAAAAB9lCiMBnNvdXJjZZRLAIwMcmVjZW50X3BhdGhzlF2UjB5vcmFuZ2V3aWRnZXQudXRpbHMuZmlsZWRpYWxvZ3OUjApSZWNlbnRQYXRolJOUKYGUfZQojAdhYnNwYXRolIxhQzovVXNlcnMvaWtyYW0vT25lRHJpdmUvRGVza3RvcC9NZWRpUmV0dXJuX0FJL01lZGlSZXR1cm5fT3JhbmdlL2RhdGEvcmVncmVzc2lvbl92YWxpZGF0aW9uLnRhYi5nepSMBnByZWZpeJSMB2Jhc2VkaXKUjAdyZWxwYXRolIwhZGF0YS9yZWdyZXNzaW9uX3ZhbGlkYXRpb24udGFiLmd6lIwFdGl0bGWUjACUjAVzaGVldJRoEIwLZmlsZV9mb3JtYXSUTnViYYwLYWN0aXZlX3BhdGiUaAeMC19fdmVyc2lvbl9flEsBdS4=</properties>
+    <properties node_id="2" format="literal">{'resampling': 5, '__version__': 4}</properties>
+    <properties node_id="3" format="literal">{'n_estimators': 40, 'use_random_state': True, 'use_max_depth': True, 'max_depth': 8, 'use_min_samples_split': True, 'min_samples_split': 20, 'class_weight': False, 'auto_apply': True}</properties>
+    <properties node_id="4" format="literal">{'limit_depth': True, 'max_depth': 6, 'limit_min_leaf': True, 'min_leaf': 20, 'limit_min_internal': True, 'min_internal': 40, 'auto_apply': True}</properties>
+    <properties node_id="5" format="literal">{'reg_type': 0, 'fit_intercept': True, 'auto_apply': True}</properties>
+  </node_properties>
+</scheme>
